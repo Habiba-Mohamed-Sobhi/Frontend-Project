@@ -1,0 +1,34 @@
+{
+  "store": "Glow Beauty",
+  "currency": "EGP",
+  "categories": [
+    {
+      "id": "skincare",
+      "name": "Skincare",
+      "description": "Cleansers, serums and moisturizers for healthy skin.",
+      "image": "assets/images/categories/skincare.jpg",
+      "color": "#f8e8ed"
+    },
+    {
+      "id": "makeup",
+      "name": "Makeup",
+      "description": "Lips, face and eyes. Easy everyday looks.",
+      "image": "assets/images/categories/makeup.jpg",
+      "color": "#fbe3e0"
+    },
+    {
+      "id": "haircare",
+      "name": "Hair Care",
+      "description": "Shampoo, conditioner and treatments for shiny hair.",
+      "image": "assets/images/categories/haircare.jpg",
+      "color": "#efe6f4"
+    },
+    {
+      "id": "bodycare",
+      "name": "Body Care",
+      "description": "Lotions, butters and scrubs for soft skin.",
+      "image": "assets/images/categories/bodycare.jpg",
+      "color": "#e6f0ea"
+    }
+  ]
+}

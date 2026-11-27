@@ -1,0 +1,55 @@
+
+:root {
+    /* Brand Colors */
+    --gb-pink: #db7390;
+    --gb-pink-dark: #c65d7c;
+    --gb-pink-light: #f8e8ed;
+    --gb-beige: #f5eeea;
+
+    /* Theme Colors */
+    --color-bg: #fffdfc;
+    --color-surface: #ffffff;
+    --color-surface-alt: #f8f4f2;
+
+    --color-text: #302a2c;
+    --color-muted: #766c6f;
+    --color-border: #e9dfe2;
+
+    --color-primary: var(--gb-pink);
+    --color-primary-hover: var(--gb-pink-dark);
+    --color-on-primary: #ffffff;
+
+    --color-danger: #c74758;
+    --color-success: #39845b;
+
+    /* Fonts */
+    --font-body: Arial, Helvetica, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(48, 42, 44, 0.07);
+    --shadow-md: 0 8px 24px rgba(48, 42, 44, 0.10);
+
+    /* Layout */
+    --container-width: 1200px;
+
+    /* Transitions */
+    --transition-fast: 160ms ease;
+    --transition-normal: 240ms ease;
+}
