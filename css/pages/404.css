@@ -1,0 +1,70 @@
+/* ==================================
+   404 PAGE  (Person 7)
+   All selectors are prefixed with "not-found" because main.css
+   loads every page stylesheet on every page.
+================================== */
+
+.not-found {
+    display: grid;
+    align-items: center;
+
+    min-height: 60vh;
+    padding-block: var(--space-8);
+}
+
+.not-found__inner {
+    max-width: 640px;
+    text-align: center;
+}
+
+.not-found__code {
+    margin: 0 0 var(--space-2);
+
+    color: color-mix(in srgb, var(--color-primary) 55%, var(--color-surface));
+    font-family: var(--font-heading);
+    font-size: clamp(6rem, 22vw, 11rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.not-found__title {
+    margin-bottom: var(--space-3);
+
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.not-found__text {
+    max-width: 46ch;
+    margin-inline: auto;
+    margin-bottom: var(--space-6);
+
+    font-size: 1.05rem;
+}
+
+.not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+
+    margin-bottom: var(--space-6);
+}
+
+.not-found__help {
+    margin-bottom: 0;
+
+    font-size: 0.95rem;
+}
+
+.not-found__help a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.not-found__actions .btn:focus-visible,
+.not-found__help a:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}

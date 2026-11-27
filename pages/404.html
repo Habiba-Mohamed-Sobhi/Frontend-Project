@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | Glow Beauty</title>
+    <meta name="robots" content="noindex">
+
+    <!-- Apply the saved theme before first paint (same key as js/core/theme.js) -->
+    <script>
+        document.documentElement.setAttribute(
+            "data-theme",
+            localStorage.getItem("glowBeautyTheme") || "light"
+        );
+    </script>
+
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <main class="not-found">
+        <div class="container not-found__inner">
+
+            <p class="not-found__code" aria-hidden="true">404</p>
+
+            <h1 class="not-found__title">We can't find that page</h1>
+
+            <p class="not-found__text">
+                The link may be broken, or the page may have moved.
+                Head back to the home page or keep browsing the shop.
+            </p>
+
+            <div class="not-found__actions">
+                <a class="btn btn-primary" href="../index.html">Back to home</a>
+                <a class="btn btn-outline" href="shop.html">Browse the shop</a>
+            </div>
+
+            <p class="not-found__help">
+                Still stuck? <a href="contact.html">Contact us</a>.
+            </p>
+
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- The 404 page has no JS file in the plan, so the shared components load here -->
+    <script type="module">
+        import "../js/core/theme.js";
+        import { renderNavbar } from "../js/components/navbar.js";
+        import { renderFooter } from "../js/components/footer.js";
+
+        renderNavbar(document.getElementById("navbar"), "../");
+        renderFooter(document.getElementById("footer"), "../");
+    </script>
+</body>
+</html>
