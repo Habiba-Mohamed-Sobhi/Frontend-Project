@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280">
+  <title>Glow Beauty | Home</title>
+
+  <!-- Apply the saved theme before first paint (same key as js/core/theme.js) -->
+  <script>
+    document.documentElement.setAttribute("data-theme", localStorage.getItem("glowBeautyTheme") || "light");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display:wght@700&family=Playfair+Display+SC&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pages/landing.css">
+</head>
+<body class="page-landing">
+<div class="lp">
+
+  <!-- ===== HERO (0 - 785) ===== -->
+  <header class="hero">
+    <img class="hero-img" src="assets/images/landing/hero.jpg" width="1280" height="785" alt="Glow Beauty products">
+    <div class="hero-shade"></div>
+    <div class="hero-glow"></div>
+
+    <a class="a logo" href="index.html" style="left:59px;top:45px">GLOW</a>
+    <nav>
+      <a class="a nav" style="left:295px;top:58px" href="index.html">Home</a>
+      <a class="a nav" style="left:401px;top:58px" href="pages/shop.html">Shop</a>
+      <a class="a nav" style="left:516px;top:58px" href="pages/about.html">About us</a>
+      <a class="a nav" style="left:644px;top:58px" href="pages/contact.html">Contact us</a>
+      <a class="a nav" style="left:785px;top:58px" href="pages/cart.html">Cart</a>
+    </nav>
+    <a class="a btn-book" href="pages/shop.html">Shop Now</a>
+    <div class="a hero-line"></div>
+
+    <h1 class="a hero-h1">Find Your Perfect Glow – Care That Fits Every Routine</h1>
+    <p class="a hero-sub">Discover handpicked beauty products that combine quality, care, and unforgettable results.</p>
+
+    <a class="a scroll" href="#about" aria-label="Scroll down">
+      <svg width="23" height="23" viewBox="0 0 23 23" fill="none" stroke="#fff" stroke-width="2"><path d="M5 8l6.5 7L18 8"/></svg>
+    </a>
+  </header>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="a badge" style="left:83px;top:926px"><i class="n1"></i><i class="n2"></i></div>
+    <div class="a badge-num" style="left:107px;top:950px">12</div>
+    <div class="a badge-txt" style="left:169px;top:963px">Years<br>of experience</div>
+    <div class="a lbl" style="left:333px;top:909px">About Us</div>
+    <h2 class="a about-h" style="left:333px;top:954px;width:288px">Who We Are: Crafting Beautiful Routines, One Product At A Time</h2>
+    <p class="a about-p" style="left:677px;top:885px;width:519px">At our core, we believe that every routine deserves products you can trust. With a passion for quality and personalized care, we carefully curate a selection of skincare, makeup, hair care and body care items that suit every skin type and every budget. Our commitment is to provide not just a product to use, but a destination where real results meet honest advice, and an exceptional experience at every step of your beauty journey.</p>
+  </section>
+
+  <!-- ===== CATEGORIES (4 pictures 254x373) ===== -->
+  <section>
+    <a class="a pic" style="left:75px;top:1263px" href="pages/shop.html?category=skincare"><img src="assets/images/landing/cat-skincare.jpg" width="254" height="373" alt="Skincare"><b style="opacity:.2"></b><span>Skincare</span></a>
+    <a class="a pic" style="left:367px;top:1263px" href="pages/shop.html?category=makeup"><img src="assets/images/landing/cat-makeup.jpg" width="254" height="373" alt="Makeup"><b style="opacity:.2"></b><span>Makeup</span></a>
+    <a class="a pic" style="left:659px;top:1263px" href="pages/shop.html?category=haircare"><img src="assets/images/landing/cat-haircare.jpg" width="254" height="373" alt="Hair Care"><b style="opacity:.38"></b><span>Hair Care</span></a>
+    <a class="a pic" style="left:951px;top:1263px" href="pages/shop.html?category=bodycare"><img src="assets/images/landing/cat-bodycare.jpg" width="254" height="373" alt="Body Care"><b style="opacity:.35"></b><span>Body Care</span></a>
+  </section>
+
+  <!-- ===== OUR SERVICES ===== -->
+  <section>
+    <div class="a lbl sm" style="left:80px;top:1756px">Our Services</div>
+    <h2 class="a svc-h" style="left:80px;top:1802px;width:265px">Experience Quality, Care, And Convenience</h2>
+
+    <div class="sv" style="left:496px;top:1789px"><svg class="ic"><use href="#i"/></svg><h3>Free Shipping</h3><p>Enjoy free delivery on every order above the minimum amount, straight to your door.</p></div>
+    <div class="sv" style="left:780px;top:1789px"><svg class="ic"><use href="#i"/></svg><h3>Easy Returns</h3><p>Not happy with a product? Return it within 14 days and we will sort it out for you.</p></div>
+    <div class="sv" style="left:1064px;top:1789px"><svg class="ic"><use href="#i"/></svg><h3>Secure Payment</h3><p>Pay safely by card or cash on delivery with full protection on every order placed.</p></div>
+
+    <div class="sv" style="left:209px;top:2016px"><svg class="ic"><use href="#i"/></svg><h3>Gift Wrapping</h3><p>Send a beautiful gift box with a personal note to the people you care about most.</p></div>
+    <div class="sv" style="left:496px;top:2016px"><svg class="ic"><use href="#i"/></svg><h3>Skin Advice</h3><p>Ask our team which routine suits your skin type and get honest, friendly guidance.</p></div>
+    <div class="sv" style="left:784px;top:2016px"><svg class="ic"><use href="#i"/></svg><h3>Free Samples</h3><p>Try something new with free samples added to your order before you commit.</p></div>
+    <div class="sv" style="left:1070px;top:2016px"><svg class="ic"><use href="#i"/></svg><h3>Rewards</h3><p>Earn points with every purchase and redeem them for discounts on your next order.</p></div>
+
+    <div class="sv r3" style="left:209px;top:2262px"><svg class="ic"><use href="#i"/></svg><h3>Fast Delivery</h3><p>Orders leave our warehouse quickly and reach most cities across Egypt in days.</p></div>
+    <div class="sv r3" style="left:496px;top:2262px"><svg class="ic"><use href="#i"/></svg><h3>Authentic Brands</h3><p>Every item is sourced from trusted suppliers so you always receive original products.</p></div>
+    <div class="sv r3" style="left:784px;top:2262px"><svg class="ic"><use href="#i"/></svg><h3>Order Tracking</h3><p>Follow your parcel from checkout to your doorstep with simple, live order updates.</p></div>
+    <div class="sv r3" style="left:1070px;top:2262px"><svg class="ic"><use href="#i"/></svg><h3>24/7 Support</h3><p>Our support team is available around the clock to answer any question you have.</p></div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section>
+    <img class="a" style="left:70px;top:2491px" src="assets/images/landing/why.jpg" width="471" height="438" alt="Glow Beauty">
+    <div class="a lbl" style="left:590px;top:2491px">Why choose us</div>
+    <h2 class="a why-h" style="left:590px;top:2540px">Authentic quality, trust, and service</h2>
+    <div class="faq" style="left:588px;top:2596px">
+      <div class="q"><button type="button">What products do you sell?</button><p>We sell skincare, makeup, hair care and body care products from trusted brands.</p></div>
+      <div class="q"><button type="button">Are your products authentic?</button><p>Yes. Every item is sourced directly from brands and authorized suppliers.</p></div>
+      <div class="q"><button type="button">Do you offer cash on delivery?</button><p>Yes, cash on delivery is available in most cities across Egypt.</p></div>
+      <div class="q open"><button type="button">How can I order?</button><p>Ordering is easy through our website. Simply choose your products, add them to your cart, enter your delivery details and confirm your order.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section>
+    <div class="a lbl" style="left:80px;top:3041px">Testimonials</div>
+    <h2 class="a sec-h" style="left:80px;top:3090px">What our clients say</h2>
+    <button class="a arr" style="left:1124px;top:3088px" type="button" data-slide-prev aria-label="Previous"><svg width="35" height="35" viewBox="0 0 35 35" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-6 5.5 6 5.5"/></svg></button>
+    <button class="a arr" style="left:1165px;top:3088px" type="button" data-slide-next aria-label="Next"><svg width="35" height="35" viewBox="0 0 35 35" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 12l6 5.5-6 5.5"/></svg></button>
+
+    <article class="a card" style="left:80px;top:3146px"><img src="assets/images/landing/avatar-1.jpg" width="74" height="74" alt="Sara"><span class="q-ic">“</span>
+      <h4>Sara</h4><small class="g">Verified Buyer</small><small class="r">27 reviews</small><span class="stars">★★★★★</span><small class="d">6 months ago</small>
+      <p>The serum is amazing, my skin feels soft and fresh all day, and the delivery was faster than I expected.</p></article>
+    <article class="a card" style="left:658px;top:3146px"><img src="assets/images/landing/avatar-2.jpg" width="74" height="74" alt="Mariam"><span class="q-ic">“</span>
+      <h4>Mariam</h4><small class="g">Verified Buyer</small><small class="r">27 reviews</small><span class="stars">★★★★★</span><small class="d">6 months ago</small>
+      <p>The attention to detail in the packaging and the quality of the lipstick made me order again right away.</p></article>
+
+    <div class="dots" style="left:590px;top:3417px"><i></i><i></i><i class="on"></i><i></i></div>
+  </section>
+
+  <!-- ===== SERVICE AREAS / SLIDER ===== -->
+  <section id="areas">
+    <div class="a lbl" style="left:80px;top:3508px">Featured Picks</div>
+    <h2 class="a sec-h" style="left:80px;top:3557px">Explore Our Extensive Beauty Collection</h2>
+    <p class="a areas-p" style="left:80px;top:3609px;width:1120px">Explore our range of products crafted to enhance your routine. From daily skincare essentials to bold makeup and nourishing hair and body care, we cater to every need with quality and convenience.</p>
+    <div class="a slide-line" style="left:-36px;top:4174px"></div>
+    <div class="slider">
+      <img class="a" data-pos="main" style="left:398px;top:3782px" src="assets/images/landing/slide-1.jpg" width="663" height="467" alt="Hydrating serum">
+      <img class="a" data-pos="next" style="left:1173px;top:3845px" src="assets/images/landing/slide-2.jpg" width="663" height="467" alt="Blush palette">
+      <img class="a" data-pos="prev" style="left:-344px;top:4010px" src="assets/images/landing/slide-peek.jpg" width="451" height="317" alt="Argan shampoo">
+      <div class="a slide-name" style="left:247px;top:3889px" data-slide-name>Skincare</div>
+      <div class="a slide-bar" style="left:304px;top:4157px"></div>
+      <div class="a slide-find" style="left:126px;top:4229px">Find<br>your glow</div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section>
+    <div class="a cta" style="left:112px;top:4446px"></div>
+    <p class="a cta-p" style="left:168px;top:4496px;width:506px">Discover your ideal beauty routine effortlessly—browse our curated products and enjoy fast, secure delivery across Egypt.</p>
+    <a class="a cta-btn" style="left:776px;top:4508px" href="pages/shop.html">Shop Today and start your glow</a>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="foot">
+    <div class="a foot-logo" style="left:70px;top:68px">GLOW</div>
+    <ul class="col" style="left:302px"><li><a href="index.html">Home</a></li><li><a href="pages/shop.html">Shop</a></li><li><a href="pages/about.html">About Us</a></li></ul>
+    <ul class="col" style="left:465px"><li><a href="pages/contact.html">Contact Us</a></li><li><a href="pages/wishlist.html">Wishlist</a></li><li><a href="pages/404.html">Privacy policy</a></li></ul>
+    <div class="col info" style="left:673px"><b>Contact Info</b><span class="ph">570 055777</span><span class="lc">Cairo, Egypt</span></div>
+    <ul class="col" style="left:987px"><li>hello@glowbeauty.com</li><li>orders@glowbeauty.com</li><li>support@glowbeauty.com</li></ul>
+    <div class="bar"><span>© 2026 Glow Beauty. All Rights Reserved.</span>
+      <div class="soc"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Facebook">f</a></div></div>
+  </footer>
+</div>
+
+<!-- shared icon for the services grid -->
+<svg width="0" height="0" style="position:absolute"><symbol id="i" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="3" fill="none" stroke="#ffa600" stroke-width="2.5"/><path d="M10 16h12M16 10v12" stroke="#ffa600" stroke-width="2.5"/></symbol></svg>
+
+<button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle light / dark theme">◐</button>
+<script type="module" src="js/pages/landing.js"></script>
+</body>
+</html>
