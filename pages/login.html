@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Glow Beauty</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/pages/auth.css">
+</head>
+<body>
+    <div id="site-navbar"></div>
+    <main class="auth-page">
+    <div class="auth-layout">
+
+        <aside class="auth-visual">
+        <div class="auth-visual__text">
+            <h2>Find Your Perfect Glow</h2>
+            <p>Skincare, makeup, hair care and body care that fit every routine.</p>
+        </div>
+        </aside>
+
+        <section class="auth-panel">
+        <div class="auth-card">
+            <h1 class="section-heading">Welcome Back</h1>
+            <p class="auth-subtitle">Log in to continue shopping</p>
+
+            <form id="login-form" novalidate>
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com">
+                <span class="form-error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control" type="password" id="password" name="password" placeholder="Your password">
+                <span class="form-error" id="password-error"></span>
+            </div>
+
+            <p class="form-message" id="form-message" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary">Log In</button>
+            </form>
+
+            <p class="auth-switch">
+            Don't have an account? <a href="register.html">Register</a>
+            </p>
+        </div>
+        </section>
+
+    </div>
+    </main>
+  <div id="site-footer"></div>
+  <script type="module" src="../js/pages/login.js"></script>
+</body>
+</html>

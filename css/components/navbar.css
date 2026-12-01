@@ -22,6 +22,11 @@
     font-weight: 700;
 }
 
+.navbar-user {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
 .navbar-links {
     display: flex;
     align-items: center;
