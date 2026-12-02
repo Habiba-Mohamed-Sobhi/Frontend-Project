@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore skincare, makeup, haircare and bodycare essentials at Glow Beauty.">
+  <meta name="theme-color" content="#fffdfc">
+  <title>Shop All Products | Glow Beauty</title>
+  <script>
+    try {
+      document.documentElement.setAttribute("data-theme", localStorage.getItem("glowBeautyTheme") || "light");
+    } catch (_) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  </script>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body class="shop-page">
+  <div id="navbar"></div>
+
+  <main class="shop-main">
+    <section class="shop-hero" aria-labelledby="shop-title">
+      <div class="shop-container shop-hero__inner">
+        <p class="shop-eyebrow">THE GLOW EDIT</p>
+        <h1 id="shop-title">Find your <em>everyday glow.</em></h1>
+        <p class="shop-hero__description">Thoughtfully selected beauty essentials for every routine, every mood, and every version of you.</p>
+        <a class="shop-hero__link" href="#shop-catalog">Explore the collection <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="shop-hero__decoration" aria-hidden="true"><span>G</span></div>
+    </section>
+
+    <section class="shop-catalog shop-container" id="shop-catalog" aria-label="Product collection">
+      <div class="shop-section-heading">
+        <div>
+          <p class="shop-eyebrow">CURATED FOR YOU</p>
+          <h2>Shop all products</h2>
+        </div>
+        <p class="shop-results-count" id="shop-results-count" aria-live="polite">Loading products…</p>
+      </div>
+
+      <div class="shop-toolbar">
+        <label class="shop-search" for="shop-search-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="shop-search-input" type="search" placeholder="Search products…" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+
+        <div class="shop-toolbar__controls">
+          <label class="shop-control">
+            <span>Category</span>
+            <select id="shop-category-filter" aria-label="Filter by category">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+          <label class="shop-control">
+            <span>Max price</span>
+            <select id="shop-price-filter" aria-label="Filter by maximum price">
+              <option value="all">Any price</option>
+              <option value="400">Up to EGP 400</option>
+              <option value="600">Up to EGP 600</option>
+              <option value="800">Up to EGP 800</option>
+              <option value="1000">Up to EGP 1,000</option>
+            </select>
+          </label>
+          <label class="shop-control shop-control--sort">
+            <span>Sort by</span>
+            <select id="shop-sort" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price: Low to high</option>
+              <option value="price-desc">Price: High to low</option>
+              <option value="rating">Top rated</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="shop-active-filters" id="shop-active-filters" hidden>
+        <span>Active filters</span>
+        <button type="button" id="shop-clear-filters" class="shop-clear-button">Clear all</button>
+      </div>
+
+      <div class="shop-product-grid" id="shop-product-grid" aria-live="polite" aria-busy="true">
+        <div class="shop-loading" role="status">Preparing your beauty edit…</div>
+      </div>
+
+      <div class="shop-empty-state" id="shop-empty-state" hidden>
+        <span class="shop-empty-state__icon" aria-hidden="true">✳</span>
+        <h3>No products found</h3>
+        <p>Try another search or clear your filters to explore the full collection.</p>
+        <button type="button" class="btn btn-primary" id="shop-empty-reset">Clear filters</button>
+      </div>
+    </section>
+
+    <section class="shop-promo shop-container" aria-label="Glow Beauty promise">
+      <div class="shop-promo__mark" aria-hidden="true">G.</div>
+      <div>
+        <p class="shop-eyebrow">A LITTLE MORE TO LOVE</p>
+        <h2>Your routine, elevated.</h2>
+        <p>Discover feel-good formulas and everyday favourites, selected with care.</p>
+      </div>
+      <a class="btn btn-outline" href="about.html">Our story</a>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="../js/pages/shop.js"></script>
+</body>
+</html>

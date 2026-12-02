@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Glow Beauty</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/pages/auth.css">
+</head>
+<body>
+    <div id="site-navbar"></div>
+    <main class="auth-page">
+    <div class="auth-layout">
+
+        <aside class="auth-visual">
+        <div class="auth-visual__text">
+            <h2>Join Glow Beauty</h2>
+            <p>Create an account to save your wishlist, track orders and checkout faster.</p>
+        </div>
+        </aside>
+
+        <section class="auth-panel">
+        <div class="auth-card">
+            <h1 class="section-heading">Create Account</h1>
+            <p class="auth-subtitle">Join Glow Beauty today</p>
+
+            <form id="register-form" novalidate>
+            <div class="form-group">
+                <label class="form-label" for="name">Full Name</label>
+                <input class="form-control" type="text" id="name" name="name" placeholder="Your full name">
+                <span class="form-error" id="name-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com">
+                <span class="form-error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control" type="password" id="password" name="password" placeholder="At least 8 characters">
+                <span class="form-error" id="password-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirm-password">Confirm Password</label>
+                <input class="form-control" type="password" id="confirm-password" name="confirmPassword" placeholder="Repeat your password">
+                <span class="form-error" id="confirm-password-error"></span>
+            </div>
+
+            <p class="form-message" id="form-message" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+
+            <p class="auth-switch">
+            Already have an account? <a href="login.html">Log in</a>
+            </p>
+        </div>
+        </section>
+
+    </div>
+    </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="../js/pages/register.js"></script>
+</body>
+</html>
