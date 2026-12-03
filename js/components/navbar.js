@@ -20,7 +20,7 @@ export function renderNavbar(container, basePath = "../") {
         <nav class="site-navbar">
 
             <a class="navbar-brand" href="${basePath}index.html">
-                Glow Beauty
+                <img src="${basePath}assets/images/logo/logo.png" alt="Glow Beauty">
             </a>
 
             <button
