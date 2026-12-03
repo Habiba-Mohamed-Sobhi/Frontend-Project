@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your saved Glow Beauty favourites. Move them to your bag whenever you're ready.">
+  <meta name="theme-color" content="#fffdfc">
+  <title>Wishlist | Glow Beauty</title>
+  <script>
+    try {
+      document.documentElement.setAttribute("data-theme", localStorage.getItem("glowBeautyTheme") || "light");
+    } catch (_) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  </script>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="wishlist-page">
+  <div id="navbar"></div>
+
+  <main class="wishlist-main wishlist-container">
+    <div class="wishlist-heading">
+      <div>
+        <p class="wishlist-eyebrow">SAVED FOR LATER</p>
+        <h1>My wishlist</h1>
+      </div>
+      <div class="wishlist-heading__side">
+        <p class="wishlist-count" id="wishlist-count" aria-live="polite"></p>
+        <div class="wishlist-toolbar" id="wishlist-toolbar" hidden>
+          <button type="button" class="btn btn-primary" id="wishlist-move-all">Move all to bag</button>
+          <button type="button" class="wishlist-link wishlist-link--danger" id="wishlist-clear">Clear wishlist</button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="wishlist-grid" id="wishlist-grid" aria-label="Wishlist products" hidden></ul>
+
+    <div class="wishlist-empty" id="wishlist-empty" hidden>
+      <span class="wishlist-empty__icon" aria-hidden="true">♡</span>
+      <h2>Your wishlist is empty</h2>
+      <p>Tap the heart on any product to save it here for later.</p>
+      <div class="wishlist-empty__actions">
+        <a class="btn btn-primary" href="shop.html">Explore the shop</a>
+        <a class="btn btn-outline" href="cart.html">View bag</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="../js/pages/wishlist.js"></script>
+</body>
+</html>
