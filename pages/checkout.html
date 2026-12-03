@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Glow Beauty</title>
+
+  <script>
+    try {
+      document.documentElement.setAttribute("data-theme", localStorage.getItem("glowBeautyTheme") || "light");
+    } catch (_) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  </script>
+
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="checkout-page">
+
+  <div id="navbar"></div>
+
+  <main class="chk">
+    <h1 class="chk__title">Checkout</h1>
+
+    <div class="chk__layout">
+      <form class="chk__form chk__panel" id="checkoutForm" novalidate>
+
+        <section class="chk__section">
+          <h2 class="chk__heading">Contact &amp; shipping</h2>
+
+          <div class="chk__row">
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full name</label>
+              <input class="form-control" id="fullName" name="fullName" type="text" autocomplete="name">
+              <span class="form-error" data-error-for="fullName"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone number</label>
+              <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+              <span class="form-error" data-error-for="phone"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" id="email" name="email" type="email" autocomplete="email">
+            <span class="form-error" data-error-for="email"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="address">Street address</label>
+            <input class="form-control" id="address" name="address" type="text" autocomplete="street-address">
+            <span class="form-error" data-error-for="address"></span>
+          </div>
+
+          <div class="chk__row">
+            <div class="form-group">
+              <label class="form-label" for="city">City / Governorate</label>
+              <select class="form-control" id="city" name="city" autocomplete="address-level2">
+                <option value="">Select your city</option>
+                <option value="Alexandria">Alexandria</option>
+                <option value="Aswan">Aswan</option>
+                <option value="Asyut">Asyut</option>
+                <option value="Beheira">Beheira</option>
+                <option value="Beni Suef">Beni Suef</option>
+                <option value="Cairo">Cairo</option>
+                <option value="Dakahlia">Dakahlia</option>
+                <option value="Damietta">Damietta</option>
+                <option value="Faiyum">Faiyum</option>
+                <option value="Gharbia">Gharbia</option>
+                <option value="Giza">Giza</option>
+                <option value="Ismailia">Ismailia</option>
+                <option value="Kafr El Sheikh">Kafr El Sheikh</option>
+                <option value="Luxor">Luxor</option>
+                <option value="Matrouh">Matrouh</option>
+                <option value="Minya">Minya</option>
+                <option value="Monufia">Monufia</option>
+                <option value="New Valley">New Valley</option>
+                <option value="North Sinai">North Sinai</option>
+                <option value="Port Said">Port Said</option>
+                <option value="Qalyubia">Qalyubia</option>
+                <option value="Qena">Qena</option>
+                <option value="Red Sea">Red Sea</option>
+                <option value="Sharqia">Sharqia</option>
+                <option value="Sohag">Sohag</option>
+                <option value="South Sinai">South Sinai</option>
+                <option value="Suez">Suez</option>
+              </select>
+              <span class="form-error" data-error-for="city"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="notes">Delivery notes (optional)</label>
+              <input class="form-control" id="notes" name="notes" type="text">
+            </div>
+          </div>
+        </section>
+
+        <section class="chk__section">
+          <h2 class="chk__heading">Payment</h2>
+
+          <div class="chk__options">
+            <label class="chk__option">
+              <input type="radio" name="payment" value="cash" checked>
+              <span>Cash on delivery</span>
+            </label>
+            <label class="chk__option">
+              <input type="radio" name="payment" value="card">
+              <span>Credit / debit card</span>
+            </label>
+          </div>
+
+          <div class="chk__card-fields" id="cardFields" hidden>
+            <div class="form-group">
+              <label class="form-label" for="cardNumber">Card number</label>
+              <input class="form-control" id="cardNumber" name="cardNumber" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="cc-number">
+              <span class="form-error" data-error-for="cardNumber"></span>
+            </div>
+            <div class="chk__row">
+              <div class="form-group">
+                <label class="form-label" for="expiry">Expiry (MM/YY)</label>
+                <input class="form-control" id="expiry" name="expiry" type="text" placeholder="08/28" autocomplete="cc-exp">
+                <span class="form-error" data-error-for="expiry"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cvv">CVV</label>
+                <input class="form-control" id="cvv" name="cvv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc">
+                <span class="form-error" data-error-for="cvv"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <aside class="chk__summary chk__panel" aria-label="Order summary">
+        <h2 class="chk__heading">Order summary</h2>
+
+        <ul class="chk__items" id="summaryItems"></ul>
+        <p class="chk__empty" id="emptyMsg" hidden>
+          Your cart is empty. <a href="shop.html">Browse the shop</a> to add items.
+        </p>
+
+        <dl class="chk__totals">
+          <div><dt>Subtotal</dt><dd id="subtotal">0 EGP</dd></div>
+          <div><dt>Shipping</dt><dd id="shipping">0 EGP</dd></div>
+          <div class="chk__total"><dt>Total</dt><dd id="total">0 EGP</dd></div>
+        </dl>
+
+        <p class="chk__ship-note" id="shipNote">Free shipping on orders above 1,000 EGP</p>
+
+        <button class="btn btn-primary chk__submit" type="submit" form="checkoutForm" id="placeOrder">Place order</button>
+        <a class="btn btn-ghost chk__back" href="cart.html">Back to cart</a>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module" src="../js/pages/checkout.js"></script>
+</body>
+</html>
