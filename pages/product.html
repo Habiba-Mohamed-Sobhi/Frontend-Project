@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View product details, choose your quantity and add it to your bag at Glow Beauty.">
+  <meta name="theme-color" content="#fffdfc">
+  <title>Product | Glow Beauty</title>
+  <script>
+    try {
+      document.documentElement.setAttribute("data-theme", localStorage.getItem("glowBeautyTheme") || "light");
+    } catch (_) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  </script>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body class="product-page-body">
+  <div id="navbar"></div>
+
+  <main class="product-page">
+    <div id="product-root" class="product-page__container" aria-live="polite">
+      <p class="product-state">Loading product…</p>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="../js/pages/product.js"></script>
+</body>
+</html>

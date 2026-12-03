@@ -1,0 +1,157 @@
+:root,
+[data-theme="light"] {
+  --lp-bg: #f7f7f7;
+  --lp-text: #1d1d1d;
+  --lp-text2: #1d1d1d;
+  --lp-muted: #1d1d1d;
+  --lp-num: #2c2c2c;
+  --lp-faq: rgba(120, 120, 120, .09);
+  --lp-card: rgba(29, 29, 29, .03);
+  --lp-cta: rgba(29, 29, 29, .10);
+  --lp-cta-btn: #1d1d1d;
+  --lp-cta-btn-text: #fff;
+  --lp-chuo: #9e9d9d;
+  --lp-find: rgba(29, 29, 29, .56);
+  --lp-dot: rgba(29, 29, 29, .21);
+  --lp-dot-on: #1d1d1d;
+  --lp-line: rgba(29, 29, 29, .35);
+  --lp-arr-bg: #1d1d1d;
+  --lp-arr-fg: #f7f7f7;
+  --lp-card-shadow: 0 4px 20px rgba(0, 0, 0, .12);
+}
+
+[data-theme="dark"] {
+  --lp-bg: #23262d;
+  --lp-text: #fff;
+  --lp-text2: #f5f5f5;
+  --lp-muted: #ececec;
+  --lp-num: #fff;
+  --lp-faq: rgba(255, 255, 255, .09);
+  --lp-card: rgba(255, 255, 255, .24);
+  --lp-cta: rgba(255, 255, 255, .10);
+  --lp-cta-btn: #fff;
+  --lp-cta-btn-text: #000;
+  --lp-chuo: #fff;
+  --lp-find: rgba(255, 255, 255, .56);
+  --lp-dot: rgba(255, 255, 255, .21);
+  --lp-dot-on: #fff;
+  --lp-line: #fff;
+  --lp-arr-bg: #fff;
+  --lp-arr-fg: #23262d;
+  --lp-card-shadow: 0 4px 20px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body.page-landing { position: relative; overflow-x: hidden; background: var(--lp-bg); min-width: 1280px; font-family: "Raleway", sans-serif; }
+.page-landing a { color: inherit; text-decoration: none; }
+.page-landing h1, .page-landing h2, .page-landing h3, .page-landing h4, .page-landing p { margin: 0; font-weight: inherit; }
+.page-landing ul { list-style: none; margin: 0; padding: 0; }
+.page-landing button { font: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+
+/* ---- fixed canvas, every item is placed with Figma x / y ---- */
+.lp { position: relative; width: 1280px; height: 4888px; margin: 0 auto; overflow: hidden; z-index: 1; color: var(--lp-text); }
+.a { position: absolute; display: block; }
+
+.lbl { color: #ffa600; font: 400 17px/31px "Raleway"; letter-spacing: 3px; white-space: nowrap; }
+.lbl.sm { font-size: 14.9px; line-height: 28px; letter-spacing: 2.63px; }
+.about-h, .svc-h, .why-h, .sec-h, .slide-find { font-family: "Playfair Display", serif; font-weight: 700; color: var(--lp-text); }
+.sec-h { font-size: 26px; line-height: 31px; white-space: nowrap; }
+
+/* ---- hero ---- */
+.hero { position: absolute; left: 0; top: 0; width: 1280px; height: 785px; overflow: hidden; color: #fff; }
+.hero-bg { position: absolute; left: 0; top: 0; width: 100%; min-width: 1280px; height: 785px; overflow: hidden; z-index: 0; }
+.hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 78%; }
+.hero-shade { position: absolute; inset: 0; background: rgba(0, 0, 0, .58); }
+.hero-glow { position: absolute; left: 59px; top: 289px; width: 878px; height: 236px; background: radial-gradient(closest-side, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0)); }
+.logo { font: 400 40px/53px "Playfair Display SC"; color: #fff; width: 111px; }
+.logo img { display: block; height: 88px; width: auto; }
+.nav { font: 400 22px/26px "EB Garamond"; letter-spacing: -.44px; color: #fff; white-space: nowrap; }
+.btn-book { left: 1122px; top: 54px; width: 99px; height: 42px; background: #fff; border: 1px solid #fff; color: #23262d !important; font: 600 15px/40px "Manrope"; text-align: center; }
+.hero-line { left: 59px; top: 134px; width: 1162px; height: 1px; background: #fff; }
+.hero-h1 { left: 119px; top: 337px; width: 1042px; text-align: center; white-space: nowrap; font: 700 42px/30px "Playfair Display", serif; letter-spacing: 1px; color: #fff; }
+.hero-sub { left: 159px; top: 398px; width: 961px; text-align: center; white-space: nowrap; font: 500 21px/38px "Manrope"; letter-spacing: 1px; color: #fff; }
+.scroll { left: 629px; top: 728px; width: 23px; height: 23px; }
+
+/* ---- about ---- */
+.badge { width: 194px; height: 106px; border: 4px solid #ffc964; }
+.badge i { position: absolute; left: 56px; width: 75px; height: 35px; background: var(--lp-bg); }
+.badge .n1 { top: -22px; }
+.badge .n2 { top: 87px; }
+.badge-num { font: 700 43.9px/27px "Raleway"; color: var(--lp-num); }
+.badge-txt { font: 400 16.6px/18px "Old Standard TT"; letter-spacing: -.31px; color: var(--lp-num); white-space: nowrap; }
+.about-h { font-size: 28px; line-height: 42px; letter-spacing: -.55px; color: var(--lp-text2); }
+.about-p { font: 400 16px/31px "Raleway"; color: var(--lp-text2); }
+
+/* ---- 4 pictures ---- */
+.pic { width: 254px; height: 373px; overflow: hidden; }
+.pic img { display: block; width: 254px; height: 373px; object-fit: cover; }
+.pic b { position: absolute; inset: 0; background: #000; }
+.pic span { position: absolute; left: 0; right: 0; top: 170px; text-align: center; font: 400 20px/31px "Old Standard TT"; color: #fff; }
+
+/* ---- services ---- */
+.svc-h { font-size: 22.8px; line-height: 37px; letter-spacing: -.48px; color: var(--lp-muted); }
+.sv { position: absolute; width: 278px; margin-left: -139px; text-align: center; color: var(--lp-muted); }
+.sv .ic { position: absolute; left: 123px; top: -46px; width: 32px; height: 32px; }
+.sv h3 { font: 400 16px/31px "Raleway"; color: var(--lp-muted); }
+.sv p { width: 231px; margin: 8px auto 0; font: 400 10px/19px "Raleway"; color: var(--lp-muted); }
+[data-theme="dark"] .sv.r3 { visibility: hidden; }  /* dark Figma frame has 2 service rows */
+
+/* ---- why choose us ---- */
+.why-h { font-size: 28px; line-height: 31px; white-space: nowrap; }
+.faq { position: absolute; width: 622px; display: flex; flex-direction: column; gap: 20px; }
+.q { background: var(--lp-faq); height: 52px; overflow: hidden; position: relative; transition: height .25s ease; }
+.q button { display: block; width: 100%; height: 52px; padding: 0 24px; text-align: left; font: 400 15px/52px "Raleway"; color: var(--lp-text); }
+.q button::after { content: ""; position: absolute; right: 24px; top: 20px; width: 8px; height: 8px; border-right: 2px solid var(--lp-text); border-bottom: 2px solid var(--lp-text); transform: rotate(45deg); transition: transform .25s; }
+.q.open { height: 117px; }
+.q.open button::after { transform: rotate(-45deg); top: 24px; }
+.q p { padding: 0 24px; width: 100%; font: 400 13px/22px "Raleway"; color: #b6b6b6; }
+
+/* ---- testimonials ---- */
+.arr { width: 35px; height: 35px; border-radius: 50%; background: var(--lp-arr-bg); color: var(--lp-arr-fg); }
+.arr svg { display: block; }
+.card { width: 542px; height: 229px; background: var(--lp-card); box-shadow: var(--lp-card-shadow); color: var(--lp-text); }
+.card img { position: absolute; left: 19px; top: 28px; width: 74px; height: 74px; border-radius: 50%; object-fit: cover; }
+.card h4 { position: absolute; left: 119px; top: 28px; font: 700 24.8px/28px "Manrope"; }
+.card small { position: absolute; white-space: nowrap; }
+.card .g { left: 119px; top: 63px; font: 400 13.9px/28px "Raleway"; }
+.card .r { left: 203px; top: 63px; font: 700 14.8px/28px "Raleway"; }
+.card .stars { position: absolute; left: 119px; top: 94px; font-size: 14px; line-height: 21px; letter-spacing: 2px; color: #ffa600; }
+.card .d { left: 206px; top: 94px; font: 400 11.1px/21px "Manrope"; }
+.card p { position: absolute; left: 119px; top: 138px; width: 384px; font: 400 14.4px/30px "Manrope"; color: var(--lp-text); }
+.q-ic { position: absolute; right: 20px; top: 18px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid currentColor; text-align: center; font: 700 20px/32px "Playfair Display", serif; }
+.dots { position: absolute; display: flex; gap: 9.5px; align-items: center; height: 11px; }
+.dots i { display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--lp-dot); cursor: pointer; transition: width .2s; }
+.dots i.on { width: 37px; border-radius: 5.5px; background: var(--lp-dot-on); }
+
+/* ---- service areas slider ---- */
+.areas-p { font: 400 16px/27px "Raleway"; color: var(--lp-text); }
+.slide-line { width: 1351px; height: 1px; background: var(--lp-line); }
+.slider img { object-fit: cover; transition: left .5s ease, top .5s ease, width .5s ease, height .5s ease; cursor: pointer; z-index: 1; }
+.slider img[data-pos="main"] { filter: none; }
+.slide-name { font: 400 48px/19px "Raleway"; color: var(--lp-chuo); z-index: 2; white-space: nowrap; }
+.slide-bar { width: 29px; height: 7px; background: var(--lp-text); z-index: 2; }
+.slide-find { font-size: 26px; line-height: 31px; color: var(--lp-find); z-index: 2; }
+
+/* ---- CTA ---- */
+.cta { width: 1056px; height: 222px; border-radius: 10px; background: var(--lp-cta); }
+.cta-p { font: 400 16px/33px "Raleway"; color: var(--lp-text); }
+.cta-btn { width: 350px; height: 42px; background: var(--lp-cta-btn); color: var(--lp-cta-btn-text) !important; font: 600 15px/42px "Manrope"; text-align: center; }
+
+/* ---- footer (same in both themes) ---- */
+.foot { position: absolute; left: 0; top: 4612px; width: 1280px; height: 276px; background: #fff; color: #393c42; font: 400 16px/22px "Manrope"; }
+.foot-logo { font: 400 40px/53px "Playfair Display SC"; color: #393c42; }
+.foot-logo img { display: block; height: 110px; width: auto; }
+.col { position: absolute; top: 38px; }
+.col li { position: relative; padding-left: 19px; margin-bottom: 24px; white-space: nowrap; }
+.col li::before { content: ""; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: #393c42; }
+.col.info b { display: block; font-weight: 700; padding-left: 0; margin-left: 0; }
+.col.info span { display: block; margin-top: 24px; padding-left: 20px; position: relative; white-space: nowrap; }
+.col.info span::before { content: ""; position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border: 2px solid #393c42; border-radius: 50%; }
+.bar { position: absolute; left: 0; top: 189px; width: 1280px; height: 87px; background: #23262d; }
+.bar > span { position: absolute; left: 70px; top: 31px; font: 400 20px/27px "Manrope"; color: #cfcfcf; }
+.soc { position: absolute; left: 1083px; top: 23px; display: flex; gap: 7px; }
+.soc a { width: 41px; height: 41px; border-radius: 50%; background: #fff; color: #23262d; text-align: center; font: 700 17px/41px "Manrope"; }
+
+/* ---- theme button (needed to switch between the two Figma themes) ---- */
+.theme-btn { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: #ffa600; color: #1d1d1d; font-size: 22px; box-shadow: 0 2px 10px rgba(0, 0, 0, .3); z-index: 99; }

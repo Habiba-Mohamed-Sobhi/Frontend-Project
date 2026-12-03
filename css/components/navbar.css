@@ -14,12 +14,23 @@
     border-bottom: 1px solid var(--color-border);
 }
 
+.navbar-brand img {
+    display: block;
+    height: 48px;
+    width: auto;
+}
+
 .navbar-brand {
     color: var(--color-text);
 
     font-family: var(--font-heading);
     font-size: 1.45rem;
     font-weight: 700;
+}
+
+.navbar-user {
+    font-size: 0.9rem;
+    color: var(--color-muted);
 }
 
 .navbar-links {
