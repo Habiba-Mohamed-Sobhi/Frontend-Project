@@ -1,0 +1,507 @@
+// Seed data for the Glow Beauty products collection (24 products)
+module.exports = [
+  {
+    "name": "Gentle Foaming Cleanser",
+    "slug": "gentle-foaming-cleanser",
+    "category": "skincare",
+    "categoryName": "Skincare",
+    "brand": "Glow Beauty",
+    "price": 450,
+    "oldPrice": null,
+    "description": "A soft daily face wash that removes dirt and makeup without making the skin dry.",
+    "image": "assets/images/products/gentle-foaming-cleanser-1.jpg",
+    "gallery": [
+      "assets/images/products/gentle-foaming-cleanser-1.jpg",
+      "assets/images/products/gentle-foaming-cleanser-2.jpg"
+    ],
+    "rating": 4.6,
+    "reviewsCount": 128,
+    "stock": 40,
+    "isNewArrival": false,
+    "isBestSeller": true,
+    "isFeatured": true
+  },
+  {
+    "name": "Hydrating Face Serum",
+    "slug": "hydrating-face-serum",
+    "category": "skincare",
+    "categoryName": "Skincare",
+    "brand": "Glow Beauty",
+    "price": 735,
+    "oldPrice": 900,
+    "description": "A light serum with hyaluronic acid that keeps the skin soft and fresh all day.",
+    "image": "assets/images/products/hydrating-face-serum-1.jpg",
+    "gallery": [
+      "assets/images/products/hydrating-face-serum-1.jpg",
+      "assets/images/products/hydrating-face-serum-2.jpg"
+    ],
+    "rating": 4.8,
+    "reviewsCount": 214,
+    "stock": 25,
+    "isNewArrival": false,
+    "isBestSeller": true,
+    "isFeatured": true
+  },
+  {
+    "name": "Daily Moisturizer",
+    "slug": "daily-moisturizer",
+    "category": "skincare",
+    "categoryName": "Skincare",
+    "brand": "Glow Beauty",
+    "price": 540,
+    "oldPrice": null,
+    "description": "A simple cream for morning and night. Absorbs fast and does not feel oily.",
+    "image": "assets/images/products/daily-moisturizer-1.jpg",
+    "gallery": [
+      "assets/images/products/daily-moisturizer-1.jpg",
+      "assets/images/products/daily-moisturizer-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewsCount": 97,
+    "stock": 32,
+    "isNewArrival": false,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Daily Sunscreen SPF 50",
+    "slug": "sunscreen-spf-50",
+    "category": "skincare",
+    "categoryName": "Skincare",
+    "brand": "Glow Beauty",
+    "price": 500,
+    "oldPrice": null,
+    "description": "Light sun protection for your face. No white marks and easy to wear under makeup.",
+    "image": "assets/images/products/sunscreen-spf-50-1.jpg",
+    "gallery": [
+      "assets/images/products/sunscreen-spf-50-1.jpg",
+      "assets/images/products/sunscreen-spf-50-2.jpg"
+    ],
+    "rating": 4.7,
+    "reviewsCount": 176,
+    "stock": 50,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": true
+  },
+  {
+    "name": "Matte Lipstick - Rose",
+    "slug": "matte-lipstick-rose",
+    "category": "makeup",
+    "categoryName": "Makeup",
+    "brand": "Glow Beauty",
+    "price": 390,
+    "oldPrice": null,
+    "description": "A creamy matte lipstick in a soft rose shade. Lasts for hours.",
+    "image": "assets/images/products/matte-lipstick-rose-1.jpg",
+    "gallery": [
+      "assets/images/products/matte-lipstick-rose-1.jpg",
+      "assets/images/products/matte-lipstick-rose-2.jpg"
+    ],
+    "rating": 4.4,
+    "reviewsCount": 83,
+    "stock": 60,
+    "isNewArrival": false,
+    "isBestSeller": true,
+    "isFeatured": true
+  },
+  {
+    "name": "Liquid Foundation",
+    "slug": "liquid-foundation",
+    "category": "makeup",
+    "categoryName": "Makeup",
+    "brand": "Glow Beauty",
+    "price": 630,
+    "oldPrice": 720,
+    "description": "Medium coverage foundation with a natural finish. Easy to blend.",
+    "image": "assets/images/products/liquid-foundation-1.jpg",
+    "gallery": [
+      "assets/images/products/liquid-foundation-1.jpg",
+      "assets/images/products/liquid-foundation-2.jpg"
+    ],
+    "rating": 4.3,
+    "reviewsCount": 65,
+    "stock": 28,
+    "isNewArrival": false,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Volume Mascara",
+    "slug": "volume-mascara",
+    "category": "makeup",
+    "categoryName": "Makeup",
+    "brand": "Glow Beauty",
+    "price": 345,
+    "oldPrice": null,
+    "description": "Makes lashes look longer and fuller without clumps.",
+    "image": "assets/images/products/volume-mascara-1.jpg",
+    "gallery": [
+      "assets/images/products/volume-mascara-1.jpg",
+      "assets/images/products/volume-mascara-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewsCount": 142,
+    "stock": 45,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": true
+  },
+  {
+    "name": "Blush Palette",
+    "slug": "blush-palette",
+    "category": "makeup",
+    "categoryName": "Makeup",
+    "brand": "Glow Beauty",
+    "price": 520,
+    "oldPrice": null,
+    "description": "Four soft blush shades you can mix. Good for every day.",
+    "image": "assets/images/products/blush-palette-1.jpg",
+    "gallery": [
+      "assets/images/products/blush-palette-1.jpg",
+      "assets/images/products/blush-palette-2.jpg"
+    ],
+    "rating": 4.6,
+    "reviewsCount": 58,
+    "stock": 20,
+    "isNewArrival": false,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Argan Oil Shampoo",
+    "slug": "argan-oil-shampoo",
+    "category": "haircare",
+    "categoryName": "Hair Care",
+    "brand": "Glow Beauty",
+    "price": 420,
+    "oldPrice": null,
+    "description": "Cleans the hair gently and adds shine. Good for dry hair.",
+    "image": "assets/images/products/argan-oil-shampoo-1.jpg",
+    "gallery": [
+      "assets/images/products/argan-oil-shampoo-1.jpg",
+      "assets/images/products/argan-oil-shampoo-2.jpg"
+    ],
+    "rating": 4.4,
+    "reviewsCount": 76,
+    "stock": 55,
+    "isNewArrival": false,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Nourishing Conditioner",
+    "slug": "nourishing-conditioner",
+    "category": "haircare",
+    "categoryName": "Hair Care",
+    "brand": "Glow Beauty",
+    "price": 420,
+    "oldPrice": null,
+    "description": "Makes hair soft and easy to comb. Use it after shampoo.",
+    "image": "assets/images/products/nourishing-conditioner-1.jpg",
+    "gallery": [
+      "assets/images/products/nourishing-conditioner-1.jpg",
+      "assets/images/products/nourishing-conditioner-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewsCount": 69,
+    "stock": 52,
+    "isNewArrival": false,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Repair Hair Mask",
+    "slug": "repair-hair-mask",
+    "category": "haircare",
+    "categoryName": "Hair Care",
+    "brand": "Glow Beauty",
+    "price": 585,
+    "oldPrice": 660,
+    "description": "A weekly mask that helps damaged hair feel smooth again.",
+    "image": "assets/images/products/repair-hair-mask-1.jpg",
+    "gallery": [
+      "assets/images/products/repair-hair-mask-1.jpg",
+      "assets/images/products/repair-hair-mask-2.jpg"
+    ],
+    "rating": 4.7,
+    "reviewsCount": 110,
+    "stock": 18,
+    "isNewArrival": false,
+    "isBestSeller": true,
+    "isFeatured": true
+  },
+  {
+    "name": "Shine Hair Serum",
+    "slug": "shine-hair-serum",
+    "category": "haircare",
+    "categoryName": "Hair Care",
+    "brand": "Glow Beauty",
+    "price": 450,
+    "oldPrice": null,
+    "description": "A few drops reduce frizz and make hair shiny.",
+    "image": "assets/images/products/shine-hair-serum-1.jpg",
+    "gallery": [
+      "assets/images/products/shine-hair-serum-1.jpg",
+      "assets/images/products/shine-hair-serum-2.jpg"
+    ],
+    "rating": 4.2,
+    "reviewsCount": 44,
+    "stock": 35,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": true
+  },
+  {
+    "name": "Shea Body Butter",
+    "slug": "shea-body-butter",
+    "category": "bodycare",
+    "categoryName": "Body Care",
+    "brand": "Glow Beauty",
+    "price": 510,
+    "oldPrice": null,
+    "description": "A rich body butter for very dry skin. Smells light and sweet.",
+    "image": "assets/images/products/shea-body-butter-1.jpg",
+    "gallery": [
+      "assets/images/products/shea-body-butter-1.jpg",
+      "assets/images/products/shea-body-butter-2.jpg"
+    ],
+    "rating": 4.8,
+    "reviewsCount": 189,
+    "stock": 30,
+    "isNewArrival": false,
+    "isBestSeller": true,
+    "isFeatured": true
+  },
+  {
+    "name": "Vanilla Body Lotion",
+    "slug": "body-lotion-vanilla",
+    "category": "bodycare",
+    "categoryName": "Body Care",
+    "brand": "Glow Beauty",
+    "price": 375,
+    "oldPrice": null,
+    "description": "A light lotion that keeps your skin soft for hours.",
+    "image": "assets/images/products/body-lotion-vanilla-1.jpg",
+    "gallery": [
+      "assets/images/products/body-lotion-vanilla-1.jpg",
+      "assets/images/products/body-lotion-vanilla-2.jpg"
+    ],
+    "rating": 4.4,
+    "reviewsCount": 91,
+    "stock": 48,
+    "isNewArrival": false,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Coffee Body Scrub",
+    "slug": "coffee-body-scrub",
+    "category": "bodycare",
+    "categoryName": "Body Care",
+    "brand": "Glow Beauty",
+    "price": 430,
+    "oldPrice": 480,
+    "description": "A scrub with coffee grains that removes dead skin and leaves it smooth.",
+    "image": "assets/images/products/coffee-body-scrub-1.jpg",
+    "gallery": [
+      "assets/images/products/coffee-body-scrub-1.jpg",
+      "assets/images/products/coffee-body-scrub-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewsCount": 73,
+    "stock": 22,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": true
+  },
+  {
+    "name": "Nourishing Hand Cream",
+    "slug": "nourishing-hand-cream",
+    "category": "bodycare",
+    "categoryName": "Body Care",
+    "brand": "Glow Beauty",
+    "price": 270,
+    "oldPrice": null,
+    "description": "A small hand cream that fits in any bag. Absorbs quickly.",
+    "image": "assets/images/products/nourishing-hand-cream-1.jpg",
+    "gallery": [
+      "assets/images/products/nourishing-hand-cream-1.jpg",
+      "assets/images/products/nourishing-hand-cream-2.jpg"
+    ],
+    "rating": 4.6,
+    "reviewsCount": 120,
+    "stock": 70,
+    "isNewArrival": false,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Clay Face Mask",
+    "slug": "clay-face-mask",
+    "category": "skincare",
+    "categoryName": "Skincare",
+    "brand": "Glow Beauty",
+    "price": 480,
+    "oldPrice": null,
+    "description": "A weekly clay mask that clears pores and leaves the skin clean and matte.",
+    "image": "assets/images/products/clay-face-mask-1.jpg",
+    "gallery": [
+      "assets/images/products/clay-face-mask-1.jpg",
+      "assets/images/products/clay-face-mask-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewsCount": 86,
+    "stock": 30,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Eye Cream",
+    "slug": "eye-cream",
+    "category": "skincare",
+    "categoryName": "Skincare",
+    "brand": "Glow Beauty",
+    "price": 560,
+    "oldPrice": null,
+    "description": "A light cream for the eye area. Helps with puffiness and tired-looking eyes.",
+    "image": "assets/images/products/eye-cream-1.jpg",
+    "gallery": [
+      "assets/images/products/eye-cream-1.jpg",
+      "assets/images/products/eye-cream-2.jpg"
+    ],
+    "rating": 4.6,
+    "reviewsCount": 64,
+    "stock": 28,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Lip Gloss",
+    "slug": "lip-gloss",
+    "category": "makeup",
+    "categoryName": "Makeup",
+    "brand": "Glow Beauty",
+    "price": 320,
+    "oldPrice": null,
+    "description": "A glossy lip gloss with a soft pink tint. Not sticky.",
+    "image": "assets/images/products/lip-gloss-1.jpg",
+    "gallery": [
+      "assets/images/products/lip-gloss-1.jpg",
+      "assets/images/products/lip-gloss-2.jpg"
+    ],
+    "rating": 4.4,
+    "reviewsCount": 73,
+    "stock": 55,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Eyeshadow Palette",
+    "slug": "eyeshadow-palette",
+    "category": "makeup",
+    "categoryName": "Makeup",
+    "brand": "Glow Beauty",
+    "price": 610,
+    "oldPrice": null,
+    "description": "Warm nude shades in matte and shimmer. Easy to blend for day or night.",
+    "image": "assets/images/products/eyeshadow-palette-1.jpg",
+    "gallery": [
+      "assets/images/products/eyeshadow-palette-1.jpg",
+      "assets/images/products/eyeshadow-palette-2.jpg"
+    ],
+    "rating": 4.7,
+    "reviewsCount": 102,
+    "stock": 26,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Leave-In Hair Cream",
+    "slug": "leave-in-hair-cream",
+    "category": "haircare",
+    "categoryName": "Hair Care",
+    "brand": "Glow Beauty",
+    "price": 395,
+    "oldPrice": null,
+    "description": "A leave-in cream that softens hair and helps control frizz without weighing it down.",
+    "image": "assets/images/products/leave-in-hair-cream-1.jpg",
+    "gallery": [
+      "assets/images/products/leave-in-hair-cream-1.jpg",
+      "assets/images/products/leave-in-hair-cream-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewsCount": 58,
+    "stock": 40,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Dry Shampoo Spray",
+    "slug": "dry-shampoo",
+    "category": "haircare",
+    "categoryName": "Hair Care",
+    "brand": "Glow Beauty",
+    "price": 360,
+    "oldPrice": null,
+    "description": "A quick spray that freshens oily roots between washes.",
+    "image": "assets/images/products/dry-shampoo-1.jpg",
+    "gallery": [
+      "assets/images/products/dry-shampoo-1.jpg",
+      "assets/images/products/dry-shampoo-2.jpg"
+    ],
+    "rating": 4.3,
+    "reviewsCount": 49,
+    "stock": 48,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Shower Gel",
+    "slug": "shower-gel",
+    "category": "bodycare",
+    "categoryName": "Body Care",
+    "brand": "Glow Beauty",
+    "price": 310,
+    "oldPrice": null,
+    "description": "A soft shower gel with a light vanilla scent. Gentle on the skin.",
+    "image": "assets/images/products/shower-gel-1.jpg",
+    "gallery": [
+      "assets/images/products/shower-gel-1.jpg",
+      "assets/images/products/shower-gel-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewsCount": 81,
+    "stock": 60,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": false
+  },
+  {
+    "name": "Body Mist",
+    "slug": "body-mist",
+    "category": "bodycare",
+    "categoryName": "Body Care",
+    "brand": "Glow Beauty",
+    "price": 340,
+    "oldPrice": null,
+    "description": "A light daily body spray with a sweet, fresh scent.",
+    "image": "assets/images/products/body-mist-1.jpg",
+    "gallery": [
+      "assets/images/products/body-mist-1.jpg",
+      "assets/images/products/body-mist-2.jpg"
+    ],
+    "rating": 4.6,
+    "reviewsCount": 95,
+    "stock": 44,
+    "isNewArrival": true,
+    "isBestSeller": false,
+    "isFeatured": false
+  }
+];
