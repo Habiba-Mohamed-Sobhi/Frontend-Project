@@ -2,6 +2,7 @@ import "../core/theme.js";
 import { renderNavbar } from "../components/navbar.js";
 import { renderFooter } from "../components/footer.js";
 import { showToast } from "../components/toast.js";
+import { sendContactMessage } from "../api/contact.api.js";
 
 const navbarContainer = document.getElementById("navbar");
 
@@ -11,11 +12,6 @@ renderFooter(document.getElementById("footer"), "../");
 navbarContainer
     ?.querySelector('.navbar-links a[href$="pages/contact.html"]')
     ?.setAttribute("aria-current", "page");
-
-
-/* ==================================
-   Elements
-================================== */
 
 const form = document.getElementById("contact-form");
 const successBox = document.getElementById("contact-success");
@@ -27,11 +23,6 @@ const counter = document.getElementById("contact-message-count");
 
 const MESSAGE_MAX = 500;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-
-/* ==================================
-   Validation
-================================== */
 
 const rules = {
     name(value) {
@@ -95,49 +86,13 @@ function validateForm() {
     return firstInvalid === null;
 }
 
-
-/* ==================================
-   Sending
-   Uses contact.api.js (Person 9) when it exports sendContactMessage(data).
-   Until then the message is simulated so the page works on its own.
-================================== */
-
-async function sendMessage(data) {
-    let api = null;
-
-    try {
-        api = await import("../api/contact.api.js");
-    } catch (error) {
-        api = null;
-    }
-
-    if (api && typeof api.sendContactMessage === "function") {
-        const result = await api.sendContactMessage(data);
-
-        if (result && result.success === false) {
-            throw new Error(result.message || "Message could not be sent.");
-        }
-
-        return result;
-    }
-
-    // Phase 1 fallback: pretend to send
-    await new Promise(function (resolve) {
-        window.setTimeout(resolve, 600);
-    });
-
-    return { success: true };
-}
-
-
-/* ==================================
-   Events
-================================== */
-
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    if (!validateForm()) return;
+    if (!validateForm()) {
+        showToast("Please fix the highlighted fields.", "error");
+        return;
+    }
 
     const data = {
         name: form.elements.name.value.trim(),
@@ -150,7 +105,7 @@ form.addEventListener("submit", async function (event) {
     submitButton.textContent = "Sending...";
 
     try {
-        await sendMessage(data);
+        await sendContactMessage(data);
 
         successText.textContent =
             `Thanks, ${data.name}. We will reply to ${data.email} within two business days.`;
@@ -170,7 +125,6 @@ form.addEventListener("submit", async function (event) {
     }
 });
 
-// Check a field when the user leaves it; clear its error as soon as they fix it
 Object.keys(rules).forEach(function (name) {
     const field = form.elements[name];
 
