@@ -1,25 +1,25 @@
 
 import { apiRequest } from "./config.js";
 
-// ==========================================
-// Get All Products
-// ==========================================
+function normalizeProduct(product) {
+    return { ...product, id: String(product._id ?? product.id) };
+}
 
 export async function getAllProducts() {
     try {
         const response = await apiRequest("/products");
 
-        // Support common API response formats
+
         if (Array.isArray(response)) {
-            return response;
+            return response.map(normalizeProduct);
         }
 
         if (Array.isArray(response?.products)) {
-            return response.products;
+            return response.products.map(normalizeProduct);
         }
 
         if (Array.isArray(response?.data)) {
-            return response.data;
+            return response.data.map(normalizeProduct);
         }
 
         console.error("Invalid products response:", response);
@@ -31,23 +31,20 @@ export async function getAllProducts() {
     }
 }
 
-// ==========================================
-// Get Product By ID
-// ==========================================
-
 export async function getProductById(id) {
-    const products = await getAllProducts();
-
-    return (
-        products.find(
-            product => String(product.id) === String(id)
-        ) || null
-    );
+    try {
+        const product = await apiRequest(`/products/${encodeURIComponent(id)}`);
+        return product ? normalizeProduct(product) : null;
+    } catch (error) {
+        if (error.message.startsWith("Cannot connect")) {
+            throw error;
+        }
+        console.error("Error loading product:", error);
+        return null;
+    }
 }
 
-// ==========================================
-// Get Products By Category
-// ==========================================
+
 
 export async function getProductsByCategory(category) {
     const products = await getAllProducts();
@@ -63,9 +60,6 @@ export async function getProductsByCategory(category) {
     );
 }
 
-// ==========================================
-// Search Products
-// ==========================================
 
 export async function searchProducts(keyword) {
     const products = await getAllProducts();

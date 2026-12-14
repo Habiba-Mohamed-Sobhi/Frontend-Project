@@ -10,7 +10,8 @@ import { openModal } from "../components/modal.js";
 import {
   getWishlist,
   removeFromWishlist,
-  clearWishlist
+  clearWishlist,
+  syncWishlistWithServer
 } from "../api/wishlist.api.js";
 import { addToCart, getCart } from "../api/cart.api.js";
 
@@ -198,3 +199,8 @@ window.addEventListener("storage", event => {
 });
 
 renderWishlist();
+syncWishlistWithServer().then(result => {
+  if (!result.changed) return;
+  renderWishlist();
+  if (result.removed > 0) showToast("Some products are no longer available and were removed from your wishlist", "error");
+});

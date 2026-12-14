@@ -12,7 +12,8 @@ import {
   getCartTotal,
   removeFromCart,
   updateCartQuantity,
-  clearCart
+  clearCart,
+  syncCartWithServer
 } from "../api/cart.api.js";
 import { addToWishlist, isInWishlist } from "../api/wishlist.api.js";
 
@@ -230,3 +231,12 @@ window.addEventListener("storage", event => {
 });
 
 renderCart();
+syncCartWithServer().then(result => {
+  if (!result.changed) return;
+  renderCart();
+  if (result.removed > 0) {
+    showToast("Some products are no longer available and were removed from your bag", "error");
+  } else {
+    showToast("Your bag was updated with the latest prices and stock", "success");
+  }
+});
