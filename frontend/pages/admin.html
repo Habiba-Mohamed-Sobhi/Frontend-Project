@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage products | Glow Beauty</title>
+    <meta name="description" content="Add, edit and delete Glow Beauty products.">
+
+    <script>
+        document.documentElement.setAttribute(
+            "data-theme",
+            localStorage.getItem("glowBeautyTheme") || "light"
+        );
+    </script>
+
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="admin-page">
+
+    <div id="navbar"></div>
+
+    <main class="section admin-main">
+        <div class="container">
+
+            <header class="admin-header">
+                <div>
+                    <h1 class="admin-header__title">Manage products</h1>
+                    <p class="admin-header__summary" id="admin-summary" aria-live="polite">Loading products…</p>
+                </div>
+                <button class="btn btn-primary" type="button" id="admin-add">Add product</button>
+            </header>
+
+            <div class="admin-toolbar">
+                <div class="admin-field admin-field--search">
+                    <label class="form-label" for="admin-search">Search</label>
+                    <input class="form-control" id="admin-search" type="search" placeholder="Name, brand or description" autocomplete="off">
+                </div>
+
+                <div class="admin-field">
+                    <label class="form-label" for="admin-category">Category</label>
+                    <select class="form-control" id="admin-category">
+                        <option value="">All categories</option>
+                        <option value="skincare">Skincare</option>
+                        <option value="makeup">Makeup</option>
+                        <option value="haircare">Haircare</option>
+                        <option value="bodycare">Bodycare</option>
+                    </select>
+                </div>
+
+                <div class="admin-field">
+                    <label class="form-label" for="admin-sort">Sort by</label>
+                    <select class="form-control" id="admin-sort">
+                        <option value="newest">Newest first</option>
+                        <option value="name">Name, A to Z</option>
+                        <option value="price-asc">Price, low to high</option>
+                        <option value="price-desc">Price, high to low</option>
+                        <option value="stock-asc">Stock, low to high</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="admin-state" id="admin-state" hidden></div>
+
+            <div class="admin-table-wrap" id="admin-table-wrap" hidden>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Labels</th>
+                            <th scope="col"><span class="admin-visually-hidden">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-rows"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- Add / edit dialog -->
+    <div class="modal-backdrop" id="product-dialog" hidden>
+        <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="product-dialog-title">
+
+            <h2 class="admin-modal__title" id="product-dialog-title">Add product</h2>
+
+            <form id="product-form" novalidate>
+                <input type="hidden" name="id">
+
+                <div class="admin-grid">
+
+                    <div class="form-group admin-grid__wide">
+                        <label class="form-label" for="pf-name">Name</label>
+                        <input class="form-control" id="pf-name" name="name" type="text" maxlength="120" aria-describedby="pf-name-error">
+                        <span class="form-error" id="pf-name-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="pf-category">Category</label>
+                        <select class="form-control" id="pf-category" name="category" aria-describedby="pf-category-error">
+                            <option value="">Choose a category</option>
+                            <option value="skincare">Skincare</option>
+                            <option value="makeup">Makeup</option>
+                            <option value="haircare">Haircare</option>
+                            <option value="bodycare">Bodycare</option>
+                        </select>
+                        <span class="form-error" id="pf-category-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="pf-brand">Brand</label>
+                        <input class="form-control" id="pf-brand" name="brand" type="text" maxlength="80" value="Glow Beauty" aria-describedby="pf-brand-error">
+                        <span class="form-error" id="pf-brand-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="pf-price">Price (EGP)</label>
+                        <input class="form-control" id="pf-price" name="price" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="pf-price-error">
+                        <span class="form-error" id="pf-price-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="pf-oldPrice">Old price (EGP, optional)</label>
+                        <input class="form-control" id="pf-oldPrice" name="oldPrice" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="pf-oldPrice-error">
+                        <span class="form-error" id="pf-oldPrice-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="pf-stock">Stock</label>
+                        <input class="form-control" id="pf-stock" name="stock" type="number" min="0" step="1" inputmode="numeric" value="0" aria-describedby="pf-stock-error">
+                        <span class="form-error" id="pf-stock-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="pf-rating">Rating (0 to 5)</label>
+                        <input class="form-control" id="pf-rating" name="rating" type="number" min="0" max="5" step="0.1" inputmode="decimal" value="0" aria-describedby="pf-rating-error">
+                        <span class="form-error" id="pf-rating-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group admin-grid__wide">
+                        <label class="form-label" for="pf-image">Image path or URL</label>
+                        <div class="admin-image-row">
+                            <input class="form-control" id="pf-image" name="image" type="text" placeholder="assets/images/products/example-1.jpg" aria-describedby="pf-image-error">
+                            <div class="admin-image-preview" id="pf-image-preview" aria-hidden="true"></div>
+                        </div>
+                        <span class="form-error" id="pf-image-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group admin-grid__wide">
+                        <label class="form-label" for="pf-description">Description</label>
+                        <textarea class="form-control" id="pf-description" name="description" rows="4" maxlength="600" aria-describedby="pf-description-error"></textarea>
+                        <span class="form-error" id="pf-description-error" role="alert"></span>
+                    </div>
+
+                    <fieldset class="admin-flags admin-grid__wide">
+                        <legend class="form-label">Show this product as</legend>
+                        <label class="admin-check"><input type="checkbox" name="isFeatured"> Featured on the home page</label>
+                        <label class="admin-check"><input type="checkbox" name="isBestSeller"> Best seller</label>
+                        <label class="admin-check"><input type="checkbox" name="isNewArrival"> New arrival</label>
+                    </fieldset>
+
+                </div>
+
+                <div class="modal__actions">
+                    <button class="btn btn-ghost" type="button" data-close-dialog>Cancel</button>
+                    <button class="btn btn-primary" type="submit" id="product-submit">Save product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete confirmation -->
+    <div class="modal-backdrop" id="delete-dialog" hidden>
+        <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-text">
+            <h2 class="admin-modal__title" id="delete-dialog-title">Delete this product?</h2>
+            <p id="delete-dialog-text"></p>
+            <div class="modal__actions">
+                <button class="btn btn-ghost" type="button" data-close-dialog>Keep product</button>
+                <button class="btn btn-danger" type="button" id="delete-confirm">Delete product</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/pages/admin.js"></script>
+</body>
+</html>
