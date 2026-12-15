@@ -48,6 +48,7 @@ export async function getAllProducts() {
     }
 }
 
+// Get Product By ID
 export async function getProductById(id) {
     if (!id) return null;
 

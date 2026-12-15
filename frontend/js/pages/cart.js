@@ -1,3 +1,4 @@
+
 /* Person 4 — Cart page.
    Cart data lives in Person 9's cart.api.js (localStorage); this file only renders it
    and wires the user actions. Layout pieces come from Person 8's shared components. */
@@ -37,7 +38,7 @@ const summarySavingRow = document.getElementById("cart-summary-saving-row");
 const summarySaving = document.getElementById("cart-summary-saving");
 const summaryTotal = document.getElementById("cart-summary-total");
 
-/* Same price format as the Shop and Product pages, so prices look identical across the site. */
+/* Same price format as the Shop and Product pages */
 const moneyFormatter = new Intl.NumberFormat("en-EG", {
   style: "currency",
   currency: "EGP",
@@ -99,8 +100,10 @@ function renderCartItem(item) {
 
       <div class="cart-qty" role="group" aria-label="Quantity for ${name}">
         <button type="button" class="cart-qty__btn" data-qty-step="-1" data-id="${id}" aria-label="Decrease quantity">−</button>
+
         <input class="cart-qty__input" type="number" inputmode="numeric" min="1" max="${stock || ""}" step="1"
           value="${quantity}" data-qty-input="${id}" aria-label="Quantity">
+
         <button type="button" class="cart-qty__btn" data-qty-step="1" data-id="${id}" aria-label="Increase quantity" ${atMax ? "disabled" : ""}>+</button>
       </div>
 
@@ -112,9 +115,11 @@ function renderCartItem(item) {
 function renderSummary(cart) {
   const itemCount = cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
   const total = getCartTotal();
+
   const saving = cart.reduce((sum, item) => {
     const oldPrice = Number(item.oldPrice);
     const price = Number(item.price);
+
     return Number.isFinite(oldPrice) && oldPrice > price
       ? sum + (oldPrice - price) * item.quantity
       : sum;
@@ -151,12 +156,14 @@ function setQuantity(productId, quantity) {
   try {
     const before = getCart().length;
     const cart = updateCartQuantity(productId, quantity);
+
     if (cart.length < before) {
       showToast("Product removed from your bag", "success");
     }
   } catch (error) {
     showToast(error.message || "Quantity could not be updated", "error");
   }
+
   renderCart();
 }
 
@@ -186,6 +193,7 @@ list.addEventListener("click", async event => {
   if (wishlistButton) {
     const productId = wishlistButton.dataset.moveWishlist;
     wishlistButton.disabled = true;
+
     try {
       await addToWishlist(productId);
       removeFromCart(productId);
@@ -194,6 +202,7 @@ list.addEventListener("click", async event => {
       wishlistButton.disabled = false;
       showToast(error.message || "Could not move this product", "error");
     }
+
     renderCart();
   }
 });
@@ -202,11 +211,14 @@ list.addEventListener("click", async event => {
 list.addEventListener("change", event => {
   const input = event.target.closest("[data-qty-input]");
   if (!input) return;
+
   const value = input.value.trim();
+
   if (value === "") {
     renderCart();
     return;
   }
+
   setQuantity(input.dataset.qtyInput, Number(value));
 });
 
@@ -230,7 +242,11 @@ clearButton.addEventListener("click", () => {
 
 /* Keep the page in sync if the cart changes in another tab. */
 window.addEventListener("storage", event => {
-  if (event.key === null || event.key === "glow_beauty_cart" || event.key === "glow_beauty_wishlist") {
+  if (
+    event.key === null ||
+    event.key === "glow_beauty_cart" ||
+    event.key === "glow_beauty_wishlist"
+  ) {
     renderCart();
   }
 });
