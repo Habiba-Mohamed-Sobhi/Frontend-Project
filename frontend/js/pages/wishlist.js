@@ -53,24 +53,29 @@ function renderStars(rating) {
   return "★".repeat(full) + "☆".repeat(5 - full);
 }
 
+function getProductId(product) {
+  return product._id ?? product.id;
+}
+
 function quantityInCart(productId) {
-  const item = getCart().find(entry => String(entry.id) === String(productId));
+  const item = getCart().find(entry => String(getProductId(entry)) === String(productId));
   return item ? item.quantity : 0;
 }
 
 /* ---------- Rendering ---------- */
 
 function renderWishlistCard(product) {
-  const id = escapeHTML(product.id);
+  const rawId = getProductId(product);
+  const id = escapeHTML(rawId);
   const name = escapeHTML(product.name || "Beauty essential");
   const category = escapeHTML(product.categoryName || product.category || "Beauty");
-  const link = `product.html?id=${encodeURIComponent(product.id)}`;
+  const link = `product.html?id=${encodeURIComponent(rawId)}`;
   const inStock = Number(product.stock) > 0;
   const rating = Number(product.rating) || 0;
   const reviews = Number(product.reviewsCount) || 0;
   const oldPrice = Number(product.oldPrice);
   const hasDiscount = Number.isFinite(oldPrice) && oldPrice > Number(product.price);
-  const inCart = quantityInCart(product.id);
+  const inCart = quantityInCart(rawId);
 
   return `
     <li class="wishlist-card" data-wishlist-card="${id}">
@@ -161,7 +166,7 @@ moveAllButton.addEventListener("click", async () => {
   let failed = 0;
   for (const product of products) {
     try {
-      await moveToCart(product.id);
+      await moveToCart(getProductId(product));
       moved += 1;
     } catch (_) {
       failed += 1;
