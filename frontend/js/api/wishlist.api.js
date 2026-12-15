@@ -4,6 +4,8 @@ import { getProductById } from "./products.api.js";
 
 const WISHLIST_KEY = "glow_beauty_wishlist";
 
+const getProductId = item => String(item?._id ?? item?.id ?? "");
+
 export function getWishlist() {
     return getItem(WISHLIST_KEY) || [];
 }
@@ -18,7 +20,7 @@ export async function addToWishlist(productId) {
     const wishlist = getWishlist();
 
     const exists = wishlist.some(
-        item => String(item._id ?? item.id) === String(productId)
+        item => getProductId(item) === String(productId)
     );
 
     if (!exists) {
@@ -31,7 +33,7 @@ export async function addToWishlist(productId) {
 
 export function removeFromWishlist(productId) {
     const wishlist = getWishlist().filter(
-        item => String(item._id ?? item.id) !== String(productId)
+        item => getProductId(item) !== String(productId)
     );
 
     if (wishlist.length === 0) {
@@ -45,7 +47,7 @@ export function removeFromWishlist(productId) {
 
 export function isInWishlist(productId) {
     return getWishlist().some(
-        item => String(item._id ?? item.id) === String(productId)
+        item => getProductId(item) === String(productId)
     );
 }
 

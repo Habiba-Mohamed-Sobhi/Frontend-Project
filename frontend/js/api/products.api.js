@@ -1,30 +1,50 @@
 
 import { apiRequest } from "./config.js";
 
+function extractProductsList(response) {
+    if (Array.isArray(response)) {
+        return response;
+    }
+
+    if (Array.isArray(response?.products)) {
+        return response.products;
+    }
+
+    if (Array.isArray(response?.data)) {
+        return response.data;
+    }
+
+    console.error("Invalid products response:", response);
+    return [];
+}
+
+// ==========================================
+// Get Products (with optional query string)
+// ==========================================
+
+export async function getProducts(query = "") {
+    const suffix = query
+        ? (query.startsWith("?") ? query : `?${query}`)
+        : "";
+    const response = await apiRequest(`/products${suffix}`);
+    return extractProductsList(response);
+}
+
+// ==========================================
+// Get Featured Products
+// ==========================================
+
+export async function getFeaturedProducts() {
+    return getProducts("?featured=true");
+}
+
 // ==========================================
 // Get All Products
 // ==========================================
 
 export async function getAllProducts() {
     try {
-        const response = await apiRequest("/products");
-
-        // Support common API response formats
-        if (Array.isArray(response)) {
-            return response;
-        }
-
-        if (Array.isArray(response?.products)) {
-            return response.products;
-        }
-
-        if (Array.isArray(response?.data)) {
-            return response.data;
-        }
-
-        console.error("Invalid products response:", response);
-        return [];
-
+        return await getProducts();
     } catch (error) {
         console.error("Error loading products:", error);
         return [];
@@ -37,9 +57,16 @@ export async function getAllProducts() {
 
 // Get Product By ID
 export async function getProductById(id) {
-    return await apiRequest(
-        `/products/${encodeURIComponent(id)}`
-    );
+    if (!id) return null;
+
+    try {
+        return await apiRequest(`/products/${encodeURIComponent(id)}`);
+    } catch (error) {
+        if (/not found|invalid product id/i.test(error.message || "")) {
+            return null;
+        }
+        throw error;
+    }
 }
 
 // ==========================================

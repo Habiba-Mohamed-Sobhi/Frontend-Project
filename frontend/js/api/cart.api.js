@@ -4,6 +4,8 @@ import { getProductById } from "./products.api.js";
 
 const CART_KEY = "glow_beauty_cart";
 
+const getProductId = item => String(item?._id ?? item?.id ?? "");
+
 export function getCart() {
     return getItem(CART_KEY) || [];
 }
@@ -18,7 +20,7 @@ export async function addToCart(productId) {
     const cart = getCart();
 
     const existingItem = cart.find(
-        item => String(item._id ?? item.id) === String(productId)
+        item => getProductId(item) === String(productId)
     );
 
     const currentQuantity = existingItem ? existingItem.quantity : 0;
@@ -42,7 +44,7 @@ export async function addToCart(productId) {
 
 export function removeFromCart(productId) {
     const cart = getCart().filter(
-        item => String(item._id ?? item.id) !== String(productId)
+        item => getProductId(item) !== String(productId)
     );
 
     if (cart.length === 0) {
@@ -58,7 +60,7 @@ export function updateCartQuantity(productId, quantity) {
     const cart = getCart();
 
     const item = cart.find(
-        item => String(item._id ?? item.id) === String(productId)
+        item => getProductId(item) === String(productId)
     );
 
     if (!item) return cart;

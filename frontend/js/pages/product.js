@@ -55,16 +55,15 @@ function renderStars(rating) {
   return "★".repeat(full) + "☆".repeat(5 - full);
 }
 
+
 // Get MongoDB _id, or old id if available
+=======
 function getProductId(product) {
   return product._id ?? product.id;
 }
 
 function quantityInCart(productId) {
-  const item = getCart().find(
-    entry => String(getProductId(entry)) === String(productId)
-  );
-
+  const item = getCart().find(entry => String(getProductId(entry)) === String(productId));
   return item ? item.quantity : 0;
 }
 
@@ -223,6 +222,7 @@ function setupPurchase(product) {
 
   const stock = Number(product.stock) || 0;
 
+
   const available = () => Math.max(
     0,
     stock - quantityInCart(productId)
@@ -264,7 +264,6 @@ function setupPurchase(product) {
       : "";
 
     const wished = isInWishlist(productId);
-
     wishButton.setAttribute("aria-pressed", String(wished));
     wishButton.textContent = wished
       ? "♥ In wishlist"
@@ -349,20 +348,16 @@ function setupPurchase(product) {
 
 async function loadRelated(product) {
   const sameCategory = await getProductsByCategory(product.category);
-
-  const currentProductId = getProductId(product);
-
+  const currentId = String(getProductId(product));
   const related = sameCategory
-    .filter(item => String(getProductId(item)) !== String(currentProductId))
+    .filter(item => String(getProductId(item)) !== currentId)
     .sort((a, b) => Number(b.rating) - Number(a.rating))
     .slice(0, 4);
 
   if (!related.length) return;
 
   document.getElementById("related-grid").innerHTML = related.map(item => {
-    const itemId = getProductId(item);
-    const link = `product.html?id=${encodeURIComponent(itemId)}`;
-
+    const link = `product.html?id=${encodeURIComponent(getProductId(item))}`;
     return `
       <article class="product-related__card">
         <a href="${link}" class="product-related__image"
