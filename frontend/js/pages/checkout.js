@@ -3,7 +3,7 @@ import "../core/theme.js";
 import { renderNavbar } from "../components/navbar.js";
 import { renderFooter } from "../components/footer.js";
 import { showToast } from "../components/toast.js";
-import { getCart, getCartTotal } from "../api/cart.api.js";
+import { getCart, getCartTotal, syncCartWithServer } from "../api/cart.api.js";
 import { createOrder } from "../api/orders.api.js";
 import { isLoggedIn, getCurrentUser } from "../api/auth.api.js";
 
@@ -136,6 +136,13 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
+  const sync = await syncCartWithServer();
+  if (sync.changed) {
+    await renderSummary();
+    showToast("Your bag was updated with the latest prices and stock. Please review your order.", "error");
+    return;
+  }
+
   const cart = (await getCart()) || [];
   if (cart.length === 0) {
     showToast("Your cart is empty.", "error");
@@ -179,7 +186,7 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
-renderSummary();
+syncCartWithServer().finally(renderSummary);
 
 
 const user = isLoggedIn() ? getCurrentUser() : null;
