@@ -1,26 +1,27 @@
-
 import { apiRequest } from "./config.js";
+
+
+function normalizeProduct(product) {
+    return { ...product, id: String(product._id ?? product.id) };
+}
 
 function extractProductsList(response) {
     if (Array.isArray(response)) {
-        return response;
+        return response.map(normalizeProduct);
     }
 
     if (Array.isArray(response?.products)) {
-        return response.products;
+        return response.products.map(normalizeProduct);
     }
 
     if (Array.isArray(response?.data)) {
-        return response.data;
+        return response.data.map(normalizeProduct);
     }
 
     console.error("Invalid products response:", response);
     return [];
 }
 
-// ==========================================
-// Get Products (with optional query string)
-// ==========================================
 
 export async function getProducts(query = "") {
     const suffix = query
@@ -30,17 +31,13 @@ export async function getProducts(query = "") {
     return extractProductsList(response);
 }
 
-// ==========================================
-// Get Featured Products
-// ==========================================
+
 
 export async function getFeaturedProducts() {
     return getProducts("?featured=true");
 }
 
-// ==========================================
-// Get All Products
-// ==========================================
+
 
 export async function getAllProducts() {
     try {
@@ -51,16 +48,13 @@ export async function getAllProducts() {
     }
 }
 
-// ==========================================
-// Get Product By ID
-// ==========================================
-
 // Get Product By ID
 export async function getProductById(id) {
     if (!id) return null;
 
     try {
-        return await apiRequest(`/products/${encodeURIComponent(id)}`);
+        const product = await apiRequest(`/products/${encodeURIComponent(id)}`);
+        return product ? normalizeProduct(product) : null;
     } catch (error) {
         if (/not found|invalid product id/i.test(error.message || "")) {
             return null;
@@ -69,9 +63,7 @@ export async function getProductById(id) {
     }
 }
 
-// ==========================================
-// Get Products By Category
-// ==========================================
+
 
 export async function getProductsByCategory(category) {
     const products = await getAllProducts();
@@ -87,9 +79,6 @@ export async function getProductsByCategory(category) {
     );
 }
 
-// ==========================================
-// Search Products
-// ==========================================
 
 export async function searchProducts(keyword) {
     const products = await getAllProducts();

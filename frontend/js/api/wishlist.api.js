@@ -1,6 +1,6 @@
 
 import { getItem, setItem, removeItem } from "../core/storage.js";
-import { getProductById } from "./products.api.js";
+import { getProductById, getAllProducts } from "./products.api.js";
 
 const WISHLIST_KEY = "glow_beauty_wishlist";
 
@@ -54,3 +54,40 @@ export function isInWishlist(productId) {
 export function clearWishlist() {
     removeItem(WISHLIST_KEY);
 }
+
+
+export async function syncWishlistWithServer() {
+    const wishlist = getWishlist();
+    const result = { changed: false, removed: 0 };
+    if (wishlist.length === 0) return result;
+
+    const products = await getAllProducts();
+    if (products.length === 0) return result;
+
+    const byId = new Map(products.map(p => [getProductId(p), p])
+);
+    const bySlug = new Map(products.filter(p => p.slug).map(p => [p.slug, p]));
+
+    const synced = [];
+    const seen = new Set();
+    for (const item of wishlist) {
+        const fresh = byId.get(getProductId(item)) || (item.slug && bySlug.get(item.slug));
+        if (!fresh || seen.has(getProductId(fresh))) { 
+            result.removed += 1;
+            continue;
+        }
+        seen.add(getProductId(fresh));
+        synced.push(fresh);
+    }
+
+    result.changed = JSON.stringify(synced) !== JSON.stringify(wishlist);
+    if (result.changed) {
+        if (synced.length === 0) {
+            removeItem(WISHLIST_KEY);
+        } else {
+            setItem(WISHLIST_KEY, synced);
+        }
+    }
+    return result;
+}
+
