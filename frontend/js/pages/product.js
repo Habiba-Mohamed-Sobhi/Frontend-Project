@@ -57,7 +57,7 @@ function renderStars(rating) {
 
 
 // Get MongoDB _id, or old id if available
-=======
+
 function getProductId(product) {
   return product._id ?? product.id;
 }
