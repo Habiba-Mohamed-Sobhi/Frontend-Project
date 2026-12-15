@@ -67,6 +67,8 @@ export function renderNavbar(container, basePath = "../") {
 
                 <a href="${basePath}pages/contact.html">Contact</a>
 
+                <a href="${basePath}pages/admin.html">Admin</a>
+
             </div>
 
             <!-- Navbar Actions -->

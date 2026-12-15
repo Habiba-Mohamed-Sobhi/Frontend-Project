@@ -41,8 +41,12 @@ function renderStars(rating) {
   return "★".repeat(full) + "☆".repeat(5 - full);
 }
 
+function getProductId(product) {
+  return product._id ?? product.id;
+}
+
 function quantityInCart(productId) {
-  const item = getCart().find(entry => String(entry.id) === String(productId));
+  const item = getCart().find(entry => String(getProductId(entry)) === String(productId));
   return item ? item.quantity : 0;
 }
 
@@ -67,7 +71,7 @@ function renderProduct(product) {
     : 0;
   const inStock = Number(product.stock) > 0;
   const rating = Number(product.rating) || 0;
-  const wished = isInWishlist(product.id);
+  const wished = isInWishlist(getProductId(product));
 
   document.title = `${product.name} | Glow Beauty`;
 
@@ -160,13 +164,14 @@ function setupPurchase(product) {
   const stockLabel = document.getElementById("product-stock");
   const hint = document.getElementById("qty-hint");
   const stock = Number(product.stock) || 0;
+  const productId = getProductId(product);
 
-  const available = () => Math.max(0, stock - quantityInCart(product.id));
+  const available = () => Math.max(0, stock - quantityInCart(productId));
   const clamp = value => Math.max(1, Math.min(available() || 1, Math.floor(Number(value)) || 1));
 
   function refresh() {
     const left = available();
-    const inBag = quantityInCart(product.id);
+    const inBag = quantityInCart(productId);
     stockLabel.textContent = stock > 0 ? `In stock (${stock} available)` : "Out of stock";
 
     qtyInput.max = String(left || 1);
@@ -179,7 +184,7 @@ function setupPurchase(product) {
     hint.hidden = inBag === 0;
     hint.textContent = inBag ? `You already have ${inBag} in your bag.` : "";
 
-    const wished = isInWishlist(product.id);
+    const wished = isInWishlist(productId);
     wishButton.setAttribute("aria-pressed", String(wished));
     wishButton.textContent = wished ? "♥ In wishlist" : "♡ Add to wishlist";
   }
@@ -190,15 +195,15 @@ function setupPurchase(product) {
 
   addButton.addEventListener("click", async () => {
     const qty = clamp(qtyInput.value);
-    const current = quantityInCart(product.id);
+    const current = quantityInCart(productId);
     const target = current + qty;
     addButton.disabled = true;
     addButton.textContent = "Adding…";
 
     try {
       if (target > stock) throw new Error("Not enough stock available");
-      await addToCart(product.id);
-      if (target > current + 1) updateCartQuantity(product.id, target);
+      await addToCart(productId);
+      if (target > current + 1) updateCartQuantity(productId, target);
       showToast(`${qty} × ${product.name} added to your bag`, "success");
       qtyInput.value = "1";
     } catch (error) {
@@ -210,11 +215,11 @@ function setupPurchase(product) {
   wishButton.addEventListener("click", async () => {
     wishButton.disabled = true;
     try {
-      if (isInWishlist(product.id)) {
-        removeFromWishlist(product.id);
+      if (isInWishlist(productId)) {
+        removeFromWishlist(productId);
         showToast("Removed from wishlist", "success");
       } else {
-        await addToWishlist(product.id);
+        await addToWishlist(productId);
         showToast("Added to wishlist", "success");
       }
     } catch (error) {
@@ -231,15 +236,16 @@ function setupPurchase(product) {
 
 async function loadRelated(product) {
   const sameCategory = await getProductsByCategory(product.category);
+  const currentId = String(getProductId(product));
   const related = sameCategory
-    .filter(item => String(item.id) !== String(product.id))
+    .filter(item => String(getProductId(item)) !== currentId)
     .sort((a, b) => Number(b.rating) - Number(a.rating))
     .slice(0, 4);
 
   if (!related.length) return;
 
   document.getElementById("related-grid").innerHTML = related.map(item => {
-    const link = `product.html?id=${encodeURIComponent(item.id)}`;
+    const link = `product.html?id=${encodeURIComponent(getProductId(item))}`;
     return `
       <article class="product-related__card">
         <a href="${link}" class="product-related__image" aria-label="View ${escapeHTML(item.name)}">

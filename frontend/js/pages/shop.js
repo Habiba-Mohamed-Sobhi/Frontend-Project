@@ -51,13 +51,17 @@ function escapeHTML(value = "") {
   })[character]);
 }
 
+function getProductId(product) {
+  return product._id ?? product.id;
+}
+
 function formatPrice(value) {
   const numericPrice = Number(value);
   return Number.isFinite(numericPrice) ? moneyFormatter.format(numericPrice) : "Price unavailable";
 }
 
 function getProductLabel(product) {
-  if (product.isNew) return "New";
+  if (product.isNewArrival ?? product.isNew) return "New";
   if (product.isBestSeller) return "Best seller";
   if (product.oldPrice && Number(product.oldPrice) > Number(product.price)) return "Special price";
   return "";
@@ -70,12 +74,13 @@ function renderStars(rating) {
 }
 
 function renderProductCard(product) {
-  const id = escapeHTML(product.id);
+  const rawId = getProductId(product);
+  const id = escapeHTML(rawId);
   const name = escapeHTML(product.name || "Beauty essential");
   const categoryName = escapeHTML(product.categoryName || product.category || "Beauty");
   const image = escapeHTML(product.image || "");
   const label = getProductLabel(product);
-  const inWishlist = isInWishlist(product.id);
+  const inWishlist = isInWishlist(rawId);
   const inStock = Number(product.stock) > 0;
   const rating = Number(product.rating) || 0;
   const reviews = Number(product.reviewsCount) || 0;
@@ -84,7 +89,7 @@ function renderProductCard(product) {
   return `
     <article class="shop-product-card" data-product-card="${id}">
       <div class="shop-product-card__visual">
-        <a href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${name} details">
+        <a href="product.html?id=${encodeURIComponent(rawId)}" aria-label="View ${name} details">
           <img class="shop-product-card__image" src="../${image}" alt="${name}" loading="lazy" width="600" height="700">
         </a>
         ${label ? `<span class="shop-product-card__badge">${escapeHTML(label)}</span>` : ""}
@@ -94,7 +99,7 @@ function renderProductCard(product) {
       </div>
       <div class="shop-product-card__body">
         <p class="shop-product-card__category">${categoryName}</p>
-        <h3 class="shop-product-card__name"><a href="product.html?id=${encodeURIComponent(product.id)}">${name}</a></h3>
+        <h3 class="shop-product-card__name"><a href="product.html?id=${encodeURIComponent(rawId)}">${name}</a></h3>
         <div class="shop-product-card__rating" aria-label="Rated ${rating.toFixed(1)} out of 5">
           <span class="shop-product-card__stars" aria-hidden="true">${renderStars(rating)}</span>
           <span>${rating.toFixed(1)} (${reviews})</span>
@@ -131,7 +136,11 @@ function getVisibleProducts() {
 
   switch (state.sort) {
     case "newest":
-      visible.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)) || Number(b.id) - Number(a.id));
+      visible.sort(
+        (a, b) =>
+          Number(Boolean(b.isNewArrival ?? b.isNew)) - Number(Boolean(a.isNewArrival ?? a.isNew)) ||
+          new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+      );
       break;
     case "price-asc":
       visible.sort((a, b) => Number(a.price) - Number(b.price));
@@ -307,6 +316,11 @@ async function initialiseShop() {
       throw new Error("No products are available right now.");
     }
     populateCategories(state.products);
+    const urlCategory = new URLSearchParams(window.location.search).get("category")?.trim().toLowerCase();
+    if (urlCategory && [...categoryFilter.options].some(opt => opt.value === urlCategory)) {
+      state.category = urlCategory;
+      categoryFilter.value = urlCategory;
+    }
     renderProducts();
   } catch (error) {
     productGrid.setAttribute("aria-busy", "false");

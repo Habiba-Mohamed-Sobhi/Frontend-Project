@@ -55,20 +55,25 @@ function escapeHTML(value = "") {
   })[character]);
 }
 
+function getProductId(item) {
+  return item._id ?? item.id;
+}
+
 /* ---------- Rendering ---------- */
 
 function renderCartItem(item) {
-  const id = escapeHTML(item.id);
+  const rawId = getProductId(item);
+  const id = escapeHTML(rawId);
   const name = escapeHTML(item.name || "Beauty essential");
   const category = escapeHTML(item.categoryName || item.category || "Beauty");
-  const link = `product.html?id=${encodeURIComponent(item.id)}`;
+  const link = `product.html?id=${encodeURIComponent(rawId)}`;
   const quantity = Number(item.quantity) || 1;
   const stock = Number(item.stock) || 0;
   const price = Number(item.price) || 0;
   const oldPrice = Number(item.oldPrice);
   const hasDiscount = Number.isFinite(oldPrice) && oldPrice > price;
   const atMax = stock > 0 && quantity >= stock;
-  const wished = isInWishlist(item.id);
+  const wished = isInWishlist(rawId);
 
   return `
     <li class="cart-item" data-cart-item="${id}">
@@ -156,7 +161,7 @@ function setQuantity(productId, quantity) {
 }
 
 function findItem(productId) {
-  return getCart().find(item => String(item.id) === String(productId));
+  return getCart().find(item => String(getProductId(item)) === String(productId));
 }
 
 list.addEventListener("click", async event => {
@@ -167,7 +172,7 @@ list.addEventListener("click", async event => {
   if (stepButton) {
     const item = findItem(stepButton.dataset.id);
     if (!item) return;
-    setQuantity(item.id, item.quantity + Number(stepButton.dataset.qtyStep));
+    setQuantity(getProductId(item), item.quantity + Number(stepButton.dataset.qtyStep));
     return;
   }
 

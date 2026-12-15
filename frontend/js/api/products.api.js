@@ -1,30 +1,47 @@
-
 import { apiRequest } from "./config.js";
+
 
 function normalizeProduct(product) {
     return { ...product, id: String(product._id ?? product.id) };
 }
 
+function extractProductsList(response) {
+    if (Array.isArray(response)) {
+        return response.map(normalizeProduct);
+    }
+
+    if (Array.isArray(response?.products)) {
+        return response.products.map(normalizeProduct);
+    }
+
+    if (Array.isArray(response?.data)) {
+        return response.data.map(normalizeProduct);
+    }
+
+    console.error("Invalid products response:", response);
+    return [];
+}
+
+
+export async function getProducts(query = "") {
+    const suffix = query
+        ? (query.startsWith("?") ? query : `?${query}`)
+        : "";
+    const response = await apiRequest(`/products${suffix}`);
+    return extractProductsList(response);
+}
+
+
+
+export async function getFeaturedProducts() {
+    return getProducts("?featured=true");
+}
+
+
+
 export async function getAllProducts() {
     try {
-        const response = await apiRequest("/products");
-
-
-        if (Array.isArray(response)) {
-            return response.map(normalizeProduct);
-        }
-
-        if (Array.isArray(response?.products)) {
-            return response.products.map(normalizeProduct);
-        }
-
-        if (Array.isArray(response?.data)) {
-            return response.data.map(normalizeProduct);
-        }
-
-        console.error("Invalid products response:", response);
-        return [];
-
+        return await getProducts();
     } catch (error) {
         console.error("Error loading products:", error);
         return [];
@@ -32,15 +49,16 @@ export async function getAllProducts() {
 }
 
 export async function getProductById(id) {
+    if (!id) return null;
+
     try {
         const product = await apiRequest(`/products/${encodeURIComponent(id)}`);
         return product ? normalizeProduct(product) : null;
     } catch (error) {
-        if (error.message.startsWith("Cannot connect")) {
-            throw error;
+        if (/not found|invalid product id/i.test(error.message || "")) {
+            return null;
         }
-        console.error("Error loading product:", error);
-        return null;
+        throw error;
     }
 }
 
