@@ -1,3 +1,4 @@
+
 import { getItem, setItem, removeItem } from "../core/storage.js";
 import { getProductById } from "./products.api.js";
 
@@ -9,17 +10,23 @@ export function getCart() {
 
 export async function addToCart(productId) {
     const product = await getProductById(productId);
+
     if (!product) {
         throw new Error("Product not found");
     }
+
     const cart = getCart();
+
     const existingItem = cart.find(
-        item => String(item.id) === String(productId)
+        item => String(item._id ?? item.id) === String(productId)
     );
-    const currentQuantity = existingItem?existingItem.quantity:0;
-    if(currentQuantity >= product.stock){
+
+    const currentQuantity = existingItem ? existingItem.quantity : 0;
+
+    if (currentQuantity >= product.stock) {
         throw new Error("Not enough stock available");
     }
+
     if (existingItem) {
         existingItem.quantity += 1;
     } else {
@@ -28,40 +35,51 @@ export async function addToCart(productId) {
             quantity: 1
         });
     }
+
     setItem(CART_KEY, cart);
     return cart;
 }
 
 export function removeFromCart(productId) {
     const cart = getCart().filter(
-        item => String(item.id) !== String(productId)
+        item => String(item._id ?? item.id) !== String(productId)
     );
+
     if (cart.length === 0) {
         removeItem(CART_KEY);
     } else {
         setItem(CART_KEY, cart);
     }
+
     return cart;
 }
 
 export function updateCartQuantity(productId, quantity) {
     const cart = getCart();
+
     const item = cart.find(
-        item => String(item.id) === String(productId)
+        item => String(item._id ?? item.id) === String(productId)
     );
+
     if (!item) return cart;
+
     const newQuantity = Number(quantity);
-    if(!Number.isInteger(newQuantity)){
+
+    if (!Number.isInteger(newQuantity)) {
         throw new Error("Quantity must be a whole number");
     }
+
     if (newQuantity <= 0) {
         return removeFromCart(productId);
     }
-    if(newQuantity > item.stock){
+
+    if (newQuantity > item.stock) {
         throw new Error("Not enough stock available");
     }
+
     item.quantity = newQuantity;
     setItem(CART_KEY, cart);
+
     return cart;
 }
 

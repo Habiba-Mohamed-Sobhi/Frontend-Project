@@ -35,13 +35,10 @@ export async function getAllProducts() {
 // Get Product By ID
 // ==========================================
 
+// Get Product By ID
 export async function getProductById(id) {
-    const products = await getAllProducts();
-
-    return (
-        products.find(
-            product => String(product.id) === String(id)
-        ) || null
+    return await apiRequest(
+        `/products/${encodeURIComponent(id)}`
     );
 }
 

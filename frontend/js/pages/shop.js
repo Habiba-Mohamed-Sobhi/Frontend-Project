@@ -70,12 +70,12 @@ function renderStars(rating) {
 }
 
 function renderProductCard(product) {
-  const id = escapeHTML(product.id);
+  const id = escapeHTML(product._id);
   const name = escapeHTML(product.name || "Beauty essential");
   const categoryName = escapeHTML(product.categoryName || product.category || "Beauty");
   const image = escapeHTML(product.image || "");
   const label = getProductLabel(product);
-  const inWishlist = isInWishlist(product.id);
+  const inWishlist = isInWishlist(product._id);
   const inStock = Number(product.stock) > 0;
   const rating = Number(product.rating) || 0;
   const reviews = Number(product.reviewsCount) || 0;
@@ -84,7 +84,7 @@ function renderProductCard(product) {
   return `
     <article class="shop-product-card" data-product-card="${id}">
       <div class="shop-product-card__visual">
-        <a href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${name} details">
+        <a href="product.html?id=${encodeURIComponent(product._id)}" aria-label="View ${name} details">
           <img class="shop-product-card__image" src="../${image}" alt="${name}" loading="lazy" width="600" height="700">
         </a>
         ${label ? `<span class="shop-product-card__badge">${escapeHTML(label)}</span>` : ""}

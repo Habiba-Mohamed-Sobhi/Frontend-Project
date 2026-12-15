@@ -1,4 +1,3 @@
-
 .checkout-page .chk {
     width: min(100% - 2 * var(--space-5), var(--container-width));
     margin-inline: auto;
@@ -169,6 +168,71 @@
     margin-top: var(--space-2);
 }
 
+.checkout-page .chk__ship-note {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px dashed var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.checkout-page .chk__ship-note.is-free {
+    border-style: solid;
+    color: var(--color-success);
+}
+
+/* ---- Payment ---- */
+.checkout-page [hidden] { display: none !important; }
+
+.checkout-page .chk__icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background: none;
+    border: 0;
+    color: var(--color-primary);
+}
+
+.checkout-page .chk__brands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.checkout-page .brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    min-width: 48px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.checkout-page .brand--visa   { color: #1a1f71; font-style: italic; font-size: 0.85rem; letter-spacing: .5px; }
+.checkout-page .brand--meeza  { color: #0a6e3f; text-transform: lowercase; }
+
+.checkout-page .brand--mc i { width: 16px; height: 16px; border-radius: 50%; }
+.checkout-page .brand--mc i:first-child { background: #eb001b; }
+.checkout-page .brand--mc i:last-child  { background: #f79e1b; margin-left: -6px; opacity: .9; }
+
+.checkout-page .chk__card-fields { margin-top: var(--space-4); }
+
+.checkout-page .chk__hint {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+/* ---- Responsive ---- */
 @media (max-width: 900px) {
     .checkout-page .chk__layout {
         grid-template-columns: 1fr;
@@ -187,22 +251,6 @@
     .checkout-page .chk__summary {
         padding: var(--space-5);
     }
-}
-
-
-.checkout-page .chk__ship-note {
-    margin: 0 0 var(--space-4);
-    padding: var(--space-3) var(--space-4);
-    border: 1px dashed var(--color-primary);
-    border-radius: var(--radius-sm);
-    color: var(--color-muted);
-    font-size: 0.9rem;
-    text-align: center;
-}
-
-.checkout-page .chk__ship-note.is-free {
-    border-style: solid;
-    color: var(--color-success);
 }
 
 /* Defensive resets: stop global rules from taking summary items out of the flow */
