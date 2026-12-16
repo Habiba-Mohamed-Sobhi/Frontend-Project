@@ -34,7 +34,12 @@ npm run seed
 npm run dev
 ```
 
-Then open **http://localhost:5000**. The Express server serves the front-end too.
+The API now runs on **http://localhost:5000/api**. The Express server only serves the API, so open the front-end separately:
+
+- **VS Code Live Server (recommended):** open the `frontend/` folder, right-click `index.html` and choose **Open with Live Server** (usually `http://127.0.0.1:5500`).
+- **Or any static server**, for example: `cd frontend` then `npx serve .`
+
+The front-end calls the API at `http://localhost:5000/api` (set in `frontend/js/api/config.js`), and the back-end has CORS enabled, so the two can run on different ports. Keep the back-end running while you use the site.
 
 `npm run seed` replaces all products with the 24 sample products. It does not delete messages.
 
@@ -74,8 +79,10 @@ With the server running, in a second terminal:
 
 ```bash
 cd backend
-npm run test:api
+node test-api.js
 ```
+
+To test against another address, set `API_URL`, for example `API_URL=http://localhost:5000/api node test-api.js`.
 
 The manual checklist is in [TESTING.md](TESTING.md).
 
