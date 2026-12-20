@@ -36,6 +36,14 @@
     font-size: var(--font-sm);
 }
 
+.admin-page .admin-table-wrap:has(#msg-table[hidden]) { display: none; }
+
+.admin-page #msg-table td:last-child {
+  max-width: 420px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Toolbar ---------- */
 
 .admin-page .admin-toolbar {
@@ -220,6 +228,7 @@ body.admin-page.has-dialog { overflow: hidden; }
     .admin-page .admin-product { min-width: 0; }
     .admin-page .admin-actions { justify-content: flex-start; padding-top: var(--space-3); }
     .admin-page .admin-grid { grid-template-columns: 1fr; }
+    .admin-page #msg-table td:last-child { max-width: none; }
 }
 
 @media (max-width: 480px) {

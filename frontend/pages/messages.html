@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | Glow Beauty</title>
+  <script>
+    try { document.documentElement.setAttribute("data-theme", localStorage.getItem("glowBeautyTheme") || "light"); } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="admin-page">
+
+  <div id="navbar"></div>
+
+  <main class="section admin-main">
+    <div class="container">
+
+      <header class="admin-header">
+        <div>
+          <h1 class="admin-header__title">Customer messages</h1>
+          <p class="admin-header__summary" id="msg-summary" aria-live="polite"></p>
+        </div>
+      </header>
+
+      <p class="admin-state" id="msg-state">Loading…</p>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="msg-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Subject</th>
+              <th scope="col">Message</th>
+            </tr>
+          </thead>
+          <tbody id="msg-rows"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module" src="../js/pages/messages.js"></script>
+</body>
+</html>

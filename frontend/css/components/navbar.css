@@ -117,7 +117,7 @@
    Mobile Toggle Button
 ========================================== */
 
-.navbar-toggle {
+.site-navbar .navbar-toggle {
     display: none;
     cursor: pointer;
 }
@@ -160,7 +160,7 @@
         height: 42px;
     }
 
-    .navbar-toggle {
+    .site-navbar .navbar-toggle {
         display: inline-flex;
         align-items: center;
         justify-content: center;

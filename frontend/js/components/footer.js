@@ -49,12 +49,6 @@ export function renderFooter(container, basePath = "../") {
                         </a>
                     </p>
 
-                    <p>
-                        <a href="${basePath}pages/account.html">
-                            My Account
-                        </a>
-                    </p>
-
                 </div>
 
             </div>

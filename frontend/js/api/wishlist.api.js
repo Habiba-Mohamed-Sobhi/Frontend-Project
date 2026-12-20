@@ -1,13 +1,17 @@
 
 import { getItem, setItem, removeItem } from "../core/storage.js";
 import { getProductById, getAllProducts } from "./products.api.js";
+import { getCurrentUser } from "./auth.api.js";
 
-const WISHLIST_KEY = "glow_beauty_wishlist";
+function getWishlistKey() {
+    const user = getCurrentUser();
+    return user ? `glow_beauty_wishlist_${user.email}` : "glow_beauty_wishlist_guest";
+}
 
 const getProductId = item => String(item?._id ?? item?.id ?? "");
 
 export function getWishlist() {
-    return getItem(WISHLIST_KEY) || [];
+    return getItem(getWishlistKey()) || [];
 }
 
 export async function addToWishlist(productId) {
@@ -25,7 +29,7 @@ export async function addToWishlist(productId) {
 
     if (!exists) {
         wishlist.push(product);
-        setItem(WISHLIST_KEY, wishlist);
+        setItem(getWishlistKey(), wishlist);
     }
 
     return wishlist;
@@ -37,9 +41,9 @@ export function removeFromWishlist(productId) {
     );
 
     if (wishlist.length === 0) {
-        removeItem(WISHLIST_KEY);
+        removeItem(getWishlistKey());
     } else {
-        setItem(WISHLIST_KEY, wishlist);
+        setItem(getWishlistKey(), wishlist);
     }
 
     return wishlist;
@@ -52,7 +56,7 @@ export function isInWishlist(productId) {
 }
 
 export function clearWishlist() {
-    removeItem(WISHLIST_KEY);
+    removeItem(getWishlistKey());
 }
 
 
@@ -83,9 +87,9 @@ export async function syncWishlistWithServer() {
     result.changed = JSON.stringify(synced) !== JSON.stringify(wishlist);
     if (result.changed) {
         if (synced.length === 0) {
-            removeItem(WISHLIST_KEY);
+            removeItem(getWishlistKey());
         } else {
-            setItem(WISHLIST_KEY, synced);
+            setItem(getWishlistKey(), synced);
         }
     }
     return result;
