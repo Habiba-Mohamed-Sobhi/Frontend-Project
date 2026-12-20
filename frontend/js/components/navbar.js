@@ -1,5 +1,4 @@
-
-import { getCurrentUser, logoutUser } from "../api/auth.api.js";
+import { getCurrentUser, logoutUser, isAdmin } from "../api/auth.api.js";
 
 // ==========================================
 // Render Navbar
@@ -9,6 +8,7 @@ export function renderNavbar(container, basePath = "../") {
     if (!container) return;
 
     const user = getCurrentUser();
+    const showAdmin = isAdmin();
 
     // Authentication Links
     const authHtml = user
@@ -67,8 +67,8 @@ export function renderNavbar(container, basePath = "../") {
 
                 <a href="${basePath}pages/contact.html">Contact</a>
 
-                <a href="${basePath}pages/admin.html">Admin</a>
-
+                ${showAdmin ? `<a href="${basePath}pages/admin.html">Admin</a>` : ""}
+                ${showAdmin ? `<a href="${basePath}pages/messages.html">Messages</a>` : ""}
             </div>
 
             <!-- Navbar Actions -->

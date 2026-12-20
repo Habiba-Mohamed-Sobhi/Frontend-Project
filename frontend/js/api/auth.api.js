@@ -1,6 +1,8 @@
 import { getItem, setItem, removeItem } from "../core/storage.js";
 import { generateId, isValidEmail, isEmpty } from "../core/utils.js";
+import { API_BASE_URL } from "./config.js";
 
+const TOKEN_KEY = "glow_beauty_token";
 const USERS_KEY = "glow_beauty_users";
 const CURRENT_USER_KEY = "glow_beauty_current_user";
 
@@ -62,6 +64,32 @@ export function isLoggedIn() {
     return getCurrentUser() !== null;
 }
 
+export function getToken() {
+    return getItem(TOKEN_KEY);
+}
+
+export function isAdmin() {
+    return getCurrentUser()?.role === "admin" && Boolean(getToken());
+}
+
+export async function loginAdmin(email, password) {
+    try {
+        const res = await fetch(`${API_BASE_URL}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email.trim(), password })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        setItem(TOKEN_KEY, data.token);
+        setItem(CURRENT_USER_KEY, data.user);
+        return data.user;
+    } catch {
+        return null;
+    }
+}
+
 export function logoutUser() {
     removeItem(CURRENT_USER_KEY);
+    removeItem(TOKEN_KEY);
 }

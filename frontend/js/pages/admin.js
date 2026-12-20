@@ -3,7 +3,9 @@ import { renderNavbar } from "../components/navbar.js";
 import { renderFooter } from "../components/footer.js";
 import { showToast } from "../components/toast.js";
 import { apiRequest } from "../api/config.js";
+import { isAdmin, getToken } from "../api/auth.api.js";
 
+if (!isAdmin()) window.location.href = "login.html";
 renderNavbar(document.getElementById("navbar"), "../");
 renderFooter(document.getElementById("footer"), "../");
 
@@ -64,9 +66,11 @@ async function fetchProducts() {
     throw new Error("The server returned products in an unexpected format.");
 }
 
-const createProduct = body => apiRequest("/products", { method: "POST", body });
-const updateProduct = (id, body) => apiRequest(`/products/${encodeURIComponent(id)}`, { method: "PUT", body });
-const deleteProduct = id => apiRequest(`/products/${encodeURIComponent(id)}`, { method: "DELETE" });
+const authHeaders = () => ({ Authorization: `Bearer ${getToken()}` });
+
+const createProduct = body => apiRequest("/products", { method: "POST", body, headers: authHeaders() });
+const updateProduct = (id, body) => apiRequest(`/products/${encodeURIComponent(id)}`, { method: "PUT", body, headers: authHeaders() });
+const deleteProduct = id => apiRequest(`/products/${encodeURIComponent(id)}`, { method: "DELETE", headers: authHeaders() });
 
 // ==========================================
 // Helpers

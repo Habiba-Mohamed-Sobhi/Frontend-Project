@@ -2,166 +2,286 @@
 <html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1280">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Glow Beauty — curated skincare, makeup, haircare and bodycare essentials delivered across Egypt.">
+  <meta name="theme-color" content="#fffdfc">
   <title>Glow Beauty | Home</title>
 
   <!-- Apply the saved theme before first paint (same key as js/core/theme.js) -->
   <script>
-    document.documentElement.setAttribute("data-theme", localStorage.getItem("glowBeautyTheme") || "light");
+    try {
+      document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("glowBeautyTheme") || "light"
+      );
+    } catch (_) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display:wght@700&family=Playfair+Display+SC&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/pages/landing.css">
+  <!-- main.css imports base tokens, shared components, pages/landing.css, and themes -->
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body class="page-landing">
-<div class="hero-bg">
-  <img src="assets/images/landing/hero.jpg" width="2048" height="1152" alt="Glow Beauty products">
-  <div class="hero-shade"></div>
-</div>
-<div class="lp">
+  <div id="navbar"></div>
 
-  <!-- ===== HERO (0 - 785) ===== -->
-  <header class="hero">
-    <div class="hero-glow"></div>
+  <main class="landing-main">
 
-    <a class="a logo" href="index.html" style="left:59px;top:38px"><img src="assets/images/logo/logo.png" alt="Glow Beauty"></a>
-    <nav>
-      <a class="a nav" style="left:295px;top:58px" href="index.html">Home</a>
-      <a class="a nav" style="left:401px;top:58px" href="pages/shop.html">Shop</a>
-      <a class="a nav" style="left:516px;top:58px" href="pages/about.html">About us</a>
-      <a class="a nav" style="left:644px;top:58px" href="pages/contact.html">Contact us</a>
-      <a class="a nav" style="left:785px;top:58px" href="pages/cart.html">Cart</a>
-    </nav>
-    <a class="a btn-book" href="pages/shop.html">Shop Now</a>
-    <div class="a hero-line"></div>
+    <!-- ===== HERO ===== -->
+    <header class="landing-hero">
+      <div class="container landing-hero__grid">
+        <div class="landing-hero__content">
+          <p class="landing-eyebrow">CURATED BEAUTY CARE</p>
+          <h1>Find Your Perfect Glow – Care That Fits Every Routine</h1>
+          <p class="landing-hero__sub">
+            Discover handpicked beauty products that combine quality, care, and unforgettable results.
+          </p>
+          <div class="landing-hero__actions">
+            <a class="btn btn-primary" href="pages/shop.html">Shop Now</a>
+            <a class="btn btn-outline" href="#about">Explore More</a>
+          </div>
+        </div>
 
-    <h1 class="a hero-h1">Find Your Perfect Glow – Care That Fits Every Routine</h1>
-    <p class="a hero-sub">Discover handpicked beauty products that combine quality, care, and unforgettable results.</p>
+        <div class="landing-hero__media">
+          <img
+            src="assets/images/landing/hero.jpg"
+            width="2048"
+            height="1152"
+            alt="Glow Beauty curated skincare and makeup products"
+          >
+          <span class="landing-hero__pill">Skincare • Makeup • Hair • Body</span>
+        </div>
+      </div>
 
-    <a class="a scroll" href="#about" aria-label="Scroll down">
-      <svg width="23" height="23" viewBox="0 0 23 23" fill="none" stroke="#fff" stroke-width="2"><path d="M5 8l6.5 7L18 8"/></svg>
-    </a>
-  </header>
+      <a class="landing-scroll" href="#about" aria-label="Scroll down to About section">
+        <svg width="20" height="20" viewBox="0 0 23 23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 8l6.5 7L18 8"/>
+        </svg>
+      </a>
+    </header>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about">
-    <div class="a badge" style="left:83px;top:926px"><i class="n1"></i><i class="n2"></i></div>
-    <div class="a badge-num" style="left:107px;top:950px">12</div>
-    <div class="a badge-txt" style="left:169px;top:963px">Years<br>of experience</div>
-    <div class="a lbl" style="left:333px;top:909px">About Us</div>
-    <h2 class="a about-h" style="left:333px;top:954px;width:288px">Who We Are: Crafting Beautiful Routines, One Product At A Time</h2>
-    <p class="a about-p" style="left:677px;top:885px;width:519px">At our core, we believe that every routine deserves products you can trust. With a passion for quality and personalized care, we carefully curate a selection of skincare, makeup, hair care and body care items that suit every skin type and every budget. Our commitment is to provide not just a product to use, but a destination where real results meet honest advice, and an exceptional experience at every step of your beauty journey.</p>
-  </section>
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="landing-about section">
+      <div class="container landing-about__grid">
+        <div class="landing-badge" aria-label="12 years of experience">
+          <span class="landing-badge__num">12</span>
+          <span class="landing-badge__txt">Years<br>of experience</span>
+        </div>
 
-  <!-- ===== CATEGORIES (4 pictures 254x373) ===== -->
-  <section>
-    <a class="a pic" style="left:75px;top:1263px" href="pages/shop.html?category=skincare"><img src="assets/images/landing/cat-skincare.jpg" width="254" height="373" alt="Skincare"><b style="opacity:.2"></b><span>Skincare</span></a>
-    <a class="a pic" style="left:367px;top:1263px" href="pages/shop.html?category=makeup"><img src="assets/images/landing/cat-makeup.jpg" width="254" height="373" alt="Makeup"><b style="opacity:.2"></b><span>Makeup</span></a>
-    <a class="a pic" style="left:659px;top:1263px" href="pages/shop.html?category=haircare"><img src="assets/images/landing/cat-haircare.jpg" width="254" height="373" alt="Hair Care"><b style="opacity:.38"></b><span>Hair Care</span></a>
-    <a class="a pic" style="left:951px;top:1263px" href="pages/shop.html?category=bodycare"><img src="assets/images/landing/cat-bodycare.jpg" width="254" height="373" alt="Body Care"><b style="opacity:.35"></b><span>Body Care</span></a>
-  </section>
+        <div class="landing-about__head">
+          <p class="landing-eyebrow">About Us</p>
+          <h2>Who We Are: Crafting Beautiful Routines, One Product At A Time</h2>
+        </div>
 
-  <!-- ===== OUR SERVICES ===== -->
-  <section>
-    <div class="a lbl sm" style="left:80px;top:1756px">Our Services</div>
-    <h2 class="a svc-h" style="left:80px;top:1802px;width:265px">Experience Quality, Care, And Convenience</h2>
+        <div class="landing-about__copy">
+          <p>
+            At our core, we believe that every routine deserves products you can trust. With a passion for quality and personalized care, we carefully curate a selection of skincare, makeup, hair care and body care items that suit every skin type and every budget. Our commitment is to provide not just a product to use, but a destination where real results meet honest advice, and an exceptional experience at every step of your beauty journey.
+          </p>
+          <a class="landing-text-link" href="pages/about.html">Read our story &rarr;</a>
+        </div>
+      </div>
+    </section>
 
-    <div class="sv" style="left:496px;top:1789px"><svg class="ic"><use href="#i"/></svg><h3>Free Shipping</h3><p>Enjoy free delivery on every order above the minimum amount, straight to your door.</p></div>
-    <div class="sv" style="left:780px;top:1789px"><svg class="ic"><use href="#i"/></svg><h3>Easy Returns</h3><p>Not happy with a product? Return it within 14 days and we will sort it out for you.</p></div>
-    <div class="sv" style="left:1064px;top:1789px"><svg class="ic"><use href="#i"/></svg><h3>Secure Payment</h3><p>Pay safely by card or cash on delivery with full protection on every order placed.</p></div>
+    <!-- ===== FEATURED COLLECTION (4 cards loaded from API) ===== -->
+    <section class="landing-featured section" aria-label="Featured collection">
+      <div class="container">
+        <div class="landing-section-head">
+          <div>
+            <p class="landing-eyebrow">OUR COLLECTION</p>
+            <h2>Featured Essentials</h2>
+          </div>
+          <a class="landing-text-link" href="pages/shop.html">View all products &rarr;</a>
+        </div>
 
-    <div class="sv" style="left:209px;top:2016px"><svg class="ic"><use href="#i"/></svg><h3>Gift Wrapping</h3><p>Send a beautiful gift box with a personal note to the people you care about most.</p></div>
-    <div class="sv" style="left:496px;top:2016px"><svg class="ic"><use href="#i"/></svg><h3>Skin Advice</h3><p>Ask our team which routine suits your skin type and get honest, friendly guidance.</p></div>
-    <div class="sv" style="left:784px;top:2016px"><svg class="ic"><use href="#i"/></svg><h3>Free Samples</h3><p>Try something new with free samples added to your order before you commit.</p></div>
-    <div class="sv" style="left:1070px;top:2016px"><svg class="ic"><use href="#i"/></svg><h3>Rewards</h3><p>Earn points with every purchase and redeem them for discounts on your next order.</p></div>
+        <div id="featured-cards" class="landing-featured__grid" aria-live="polite">
+          <p class="fp-state" id="featured-cards-state">Loading featured collection...</p>
+        </div>
+      </div>
+    </section>
 
-    <div class="sv r3" style="left:209px;top:2262px"><svg class="ic"><use href="#i"/></svg><h3>Fast Delivery</h3><p>Orders leave our warehouse quickly and reach most cities across Egypt in days.</p></div>
-    <div class="sv r3" style="left:496px;top:2262px"><svg class="ic"><use href="#i"/></svg><h3>Authentic Brands</h3><p>Every item is sourced from trusted suppliers so you always receive original products.</p></div>
-    <div class="sv r3" style="left:784px;top:2262px"><svg class="ic"><use href="#i"/></svg><h3>Order Tracking</h3><p>Follow your parcel from checkout to your doorstep with simple, live order updates.</p></div>
-    <div class="sv r3" style="left:1070px;top:2262px"><svg class="ic"><use href="#i"/></svg><h3>24/7 Support</h3><p>Our support team is available around the clock to answer any question you have.</p></div>
-  </section>
+    <!-- ===== WHY CHOOSE US + FAQ ===== -->
+    <section class="landing-why section">
+      <div class="container landing-why__grid">
+        <div class="landing-why__media">
+          <img
+            src="assets/images/landing/why.jpg"
+            width="471"
+            height="438"
+            alt="Glow Beauty authentic beauty selection"
+          >
+          <div class="landing-why__badge" aria-hidden="true">
+            <svg width="26" height="22" viewBox="0 0 57 47" fill="none">
+              <path d="M12 4h7v28l-3.5-3-3.5 3V4zM38 4h7v28l-3.5-3-3.5 3V4z" fill="currentColor" fill-opacity=".85"/>
+              <circle cx="28.5" cy="18" r="12" fill="currentColor"/>
+            </svg>
+            <span>100% Authentic</span>
+          </div>
+        </div>
 
-  <!-- ===== WHY CHOOSE US ===== -->
-  <section>
-    <img class="a" style="left:70px;top:2491px" src="assets/images/landing/why.jpg" width="471" height="438" alt="Glow Beauty">
-    <div class="a lbl" style="left:590px;top:2491px">Why choose us</div>
-    <h2 class="a why-h" style="left:590px;top:2540px">Authentic quality, trust, and service</h2>
-    <div class="faq" style="left:588px;top:2596px">
-      <div class="q"><button type="button">What products do you sell?</button><p>We sell skincare, makeup, hair care and body care products from trusted brands.</p></div>
-      <div class="q"><button type="button">Are your products authentic?</button><p>Yes. Every item is sourced directly from brands and authorized suppliers.</p></div>
-      <div class="q"><button type="button">Do you offer cash on delivery?</button><p>Yes, cash on delivery is available in most cities across Egypt.</p></div>
-      <div class="q open"><button type="button">How can I order?</button><p>Ordering is easy through our website. Simply choose your products, add them to your cart, enter your delivery details and confirm your order.</p></div>
-    </div>
-  </section>
+        <div class="landing-why__content">
+          <p class="landing-eyebrow">Why choose us</p>
+          <h2>Authentic quality, trust, and service</h2>
 
-  <!-- ===== TESTIMONIALS ===== -->
-  <section>
-    <div class="a lbl" style="left:80px;top:3041px">Testimonials</div>
-    <h2 class="a sec-h" style="left:80px;top:3090px">What our clients say</h2>
-    <button class="a arr" style="left:1124px;top:3088px" type="button" data-slide-prev aria-label="Previous"><svg width="35" height="35" viewBox="0 0 35 35" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-6 5.5 6 5.5"/></svg></button>
-    <button class="a arr" style="left:1165px;top:3088px" type="button" data-slide-next aria-label="Next"><svg width="35" height="35" viewBox="0 0 35 35" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 12l6 5.5-6 5.5"/></svg></button>
+          <div class="faq">
+            <div class="q">
+              <button type="button" aria-expanded="false">What products do you sell?</button>
+              <div class="q-ans"><p>We sell skincare, makeup, hair care and body care products from trusted brands.</p></div>
+            </div>
+            <div class="q">
+              <button type="button" aria-expanded="false">Are your products authentic?</button>
+              <div class="q-ans"><p>Yes. Every item is sourced directly from brands and authorized suppliers.</p></div>
+            </div>
+            <div class="q">
+              <button type="button" aria-expanded="false">Do you offer cash on delivery?</button>
+              <div class="q-ans"><p>Yes, cash on delivery is available in most cities across Egypt.</p></div>
+            </div>
+            <div class="q open">
+              <button type="button" aria-expanded="true">How can I order?</button>
+              <div class="q-ans"><p>Ordering is easy through our website. Simply choose your products, add them to your cart, enter your delivery details and confirm your order.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <article class="a card" style="left:80px;top:3146px"><img src="assets/images/landing/avatar-1.jpg" width="74" height="74" alt="Sara"><span class="q-ic">“</span>
-      <h4>Sara</h4><small class="g">Verified Buyer</small><small class="r">27 reviews</small><span class="stars">★★★★★</span><small class="d">6 months ago</small>
-      <p>The serum is amazing, my skin feels soft and fresh all day, and the delivery was faster than I expected.</p></article>
-    <article class="a card" style="left:658px;top:3146px"><img src="assets/images/landing/avatar-2.jpg" width="74" height="74" alt="Mariam"><span class="q-ic">“</span>
-      <h4>Mariam</h4><small class="g">Verified Buyer</small><small class="r">27 reviews</small><span class="stars">★★★★★</span><small class="d">6 months ago</small>
-      <p>The attention to detail in the packaging and the quality of the lipstick made me order again right away.</p></article>
+    <!-- ===== TESTIMONIALS SLIDER ===== -->
+    <section class="landing-testimonials section">
+      <div class="container">
+        <div class="landing-section-head">
+          <div>
+            <p class="landing-eyebrow">Testimonials</p>
+            <h2>What our clients say</h2>
+          </div>
+          <div class="testi-arrows">
+            <button class="arr" type="button" data-slide-prev aria-label="Previous testimonials">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button class="arr" type="button" data-slide-next aria-label="Next testimonials">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-    <div class="dots" style="left:590px;top:3417px"><i></i><i></i><i class="on"></i><i></i></div>
-  </section>
+        <div class="testi-grid">
+          <article class="card testi-card">
+            <span class="q-ic" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.9-5H1.1v3.1C3.1 21.3 7.2 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.7H1.1C.4 8.3 0 10.1 0 12s.4 3.7 1.1 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.2 0 3.1 2.7 1.1 6.7l4 3.1c1-2.9 3.7-5 6.9-5z"/></svg>
+            </span>
+            <div class="testi-card__top">
+              <img src="assets/images/landing/avatar-1.jpg" width="68" height="68" alt="Sara">
+              <div class="testi-card__meta">
+                <h4>Sara</h4>
+                <div class="testi-card__line">
+                  <small class="g">Verified Buyer</small>
+                  <small class="r">27 reviews</small>
+                </div>
+                <div class="testi-card__line">
+                  <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+                  <small class="d">6 months ago</small>
+                </div>
+              </div>
+            </div>
+            <p>The serum is amazing, my skin feels soft and fresh all day, and the delivery was faster than I expected.</p>
+          </article>
 
-  <!-- ===== SERVICE AREAS / SLIDER ===== -->
-  <section id="areas">
-    <div class="a lbl" style="left:80px;top:3508px">Featured Picks</div>
-    <h2 class="a sec-h" style="left:80px;top:3557px">Explore Our Extensive Beauty Collection</h2>
-    <p class="a areas-p" style="left:80px;top:3609px;width:1120px">Explore our range of products crafted to enhance your routine. From daily skincare essentials to bold makeup and nourishing hair and body care, we cater to every need with quality and convenience.</p>
-    <div class="a slide-line" style="left:-36px;top:4174px"></div>
-    <div class="slider">
-      <img class="a" data-pos="main" style="left:398px;top:3782px" src="assets/images/landing/slide-1.jpg" width="663" height="467" alt="">
-      <img class="a" data-pos="next" style="left:1173px;top:3845px" src="assets/images/landing/slide-2.jpg" width="663" height="467" alt="">
-      <img class="a" data-pos="prev" style="left:-344px;top:4010px" src="assets/images/landing/slide-peek.jpg" width="451" height="317" alt="">
-      <div class="a slide-name" style="left:247px;top:3889px" data-slide-name>Loading...</div>
-      <div class="a slide-bar" style="left:304px;top:4157px"></div>
-      <div class="a slide-find" style="left:126px;top:4229px">Find<br>your glow</div>
-    </div>
-  </section>
+          <article class="card testi-card">
+            <span class="q-ic" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.9-5H1.1v3.1C3.1 21.3 7.2 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.7H1.1C.4 8.3 0 10.1 0 12s.4 3.7 1.1 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.2 0 3.1 2.7 1.1 6.7l4 3.1c1-2.9 3.7-5 6.9-5z"/></svg>
+            </span>
+            <div class="testi-card__top">
+              <img src="assets/images/landing/avatar-2.jpg" width="68" height="68" alt="Mariam">
+              <div class="testi-card__meta">
+                <h4>Mariam</h4>
+                <div class="testi-card__line">
+                  <small class="g">Verified Buyer</small>
+                  <small class="r">27 reviews</small>
+                </div>
+                <div class="testi-card__line">
+                  <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+                  <small class="d">6 months ago</small>
+                </div>
+              </div>
+            </div>
+            <p>The attention to detail in the packaging and the quality of the lipstick made me order again right away.</p>
+          </article>
+        </div>
 
-  <!-- ===== FEATURED PRODUCTS (loaded from API) ===== -->
-  <section id="featured-products" aria-labelledby="featured-heading">
-    <div class="a lbl" style="left:80px;top:4378px">Featured Products</div>
-    <h2 class="a sec-h" id="featured-heading" style="left:80px;top:4427px">Handpicked For Your Routine</h2>
-    <a class="a fp-view-all" style="right:80px;top:4431px" href="pages/shop.html">View all →</a>
-    <div class="a fp-grid" id="featured-products-grid" style="left:80px;top:4490px;width:1120px" aria-live="polite">
-      <p class="fp-state">Loading featured products...</p>
-    </div>
-  </section>
+        <div class="dots" aria-label="Testimonial pages">
+          <button type="button" aria-label="Page 1"><i></i></button>
+          <button type="button" aria-label="Page 2"><i></i></button>
+          <button type="button" aria-label="Page 3"><i class="on"></i></button>
+          <button type="button" aria-label="Page 4"><i></i></button>
+        </div>
+      </div>
+    </section>
 
-  <!-- ===== CTA ===== -->
-  <section>
-    <div class="a cta" style="left:112px;top:4976px"></div>
-    <p class="a cta-p" style="left:168px;top:5026px;width:506px">Discover your ideal beauty routine effortlessly—browse our curated products and enjoy fast, secure delivery across Egypt.</p>
-    <a class="a cta-btn" style="left:776px;top:5038px" href="pages/shop.html">Shop Today and start your glow</a>
-  </section>
+    <!-- ===== FEATURED PICKS SLIDER ===== -->
+    <section id="areas" class="landing-picks section">
+      <div class="container">
+        <div class="landing-section-head">
+          <div>
+            <p class="landing-eyebrow">Featured Picks</p>
+            <h2>Explore Our Extensive Beauty Collection</h2>
+            <p class="landing-picks__sub">
+              Explore our range of products crafted to enhance your routine. From daily skincare essentials to bold makeup and nourishing hair and body care, we cater to every need with quality and convenience.
+            </p>
+          </div>
+          <div class="picks-arrows">
+            <button class="arr" type="button" data-picks-prev aria-label="Previous pick">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button class="arr" type="button" data-picks-next aria-label="Next pick">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="foot">
-    <div class="a foot-logo" style="left:70px;top:40px"><img src="assets/images/logo/logo.png" alt="Glow Beauty"></div>
-    <ul class="col" style="left:302px"><li><a href="index.html">Home</a></li><li><a href="pages/shop.html">Shop</a></li><li><a href="pages/about.html">About Us</a></li></ul>
-    <ul class="col" style="left:465px"><li><a href="pages/contact.html">Contact Us</a></li><li><a href="pages/wishlist.html">Wishlist</a></li><li><a href="pages/404.html">Privacy policy</a></li></ul>
-    <div class="col info" style="left:673px"><b>Contact Info</b><span class="ph">570 055777</span><span class="lc">Cairo, Egypt</span></div>
-    <ul class="col" style="left:987px"><li>hello@glowbeauty.com</li><li>orders@glowbeauty.com</li><li>support@glowbeauty.com</li></ul>
-    <div class="bar"><span>© 2026 Glow Beauty. All Rights Reserved.</span>
-      <div class="soc"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Facebook">f</a></div></div>
-  </footer>
-</div>
+        <div class="slider">
+          <div class="slider-info">
+            <span class="slide-find">Find your glow</span>
+            <h3 class="slide-name" data-slide-name>Loading...</h3>
+            <span class="slide-bar" aria-hidden="true"></span>
+            <a class="landing-text-link" data-slide-link href="pages/shop.html">View featured product &rarr;</a>
+          </div>
 
-<!-- shared icon for the services grid -->
-<svg width="0" height="0" style="position:absolute"><symbol id="i" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="3" fill="none" stroke="#ffa600" stroke-width="2.5"/><path d="M10 16h12M16 10v12" stroke="#ffa600" stroke-width="2.5"/></symbol></svg>
+          <div class="slider-stage">
+            <img data-pos="main" src="assets/images/landing/slide-1.jpg" width="663" height="467" alt="Featured beauty product">
+            <img data-pos="next" src="assets/images/landing/slide-2.jpg" width="663" height="467" alt="Next beauty product">
+            <img data-pos="prev" src="assets/images/landing/slide-peek.jpg" width="451" height="317" alt="Previous beauty product">
+          </div>
+        </div>
+      </div>
+    </section>
 
-<button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle light / dark theme">◐</button>
-<script type="module" src="js/pages/landing.js"></script>
+    <!-- ===== CTA BANNER ===== -->
+    <section class="landing-cta-wrap section" aria-label="Glow Beauty call to action">
+      <div class="container">
+        <div class="landing-cta">
+          <div class="landing-cta__mark" aria-hidden="true">G.</div>
+          <div class="landing-cta__text">
+            <p class="landing-eyebrow">A LITTLE MORE TO LOVE</p>
+            <h2>Your routine, elevated.</h2>
+            <p>
+              Discover your ideal beauty routine effortlessly—browse our curated products and enjoy fast, secure delivery across Egypt.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="pages/shop.html">Shop Today and start your glow</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module" src="js/pages/landing.js"></script>
 </body>
 </html>

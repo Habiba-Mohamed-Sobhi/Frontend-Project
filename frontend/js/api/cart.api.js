@@ -1,13 +1,17 @@
 
 import { getItem, setItem, removeItem } from "../core/storage.js";
 import { getProductById, getAllProducts } from "./products.api.js";
+import { getCurrentUser } from "./auth.api.js";
 
-const CART_KEY = "glow_beauty_cart";
+function getCartKey() {
+    const user = getCurrentUser();
+    return user ? `glow_beauty_cart_${user.email}` : "glow_beauty_cart_guest";
+}
 
 const getProductId = item => String(item?._id ?? item?.id ?? "");
 
 export function getCart() {
-    return getItem(CART_KEY) || [];
+    return getItem(getCartKey()) || [];
 }
 
 export async function addToCart(productId) {
@@ -37,7 +41,7 @@ export async function addToCart(productId) {
         });
     }
 
-    setItem(CART_KEY, cart);
+    setItem(getCartKey(), cart);
     return cart;
 }
 
@@ -47,9 +51,9 @@ export function removeFromCart(productId) {
     );
 
     if (cart.length === 0) {
-        removeItem(CART_KEY);
+        removeItem(getCartKey());
     } else {
-        setItem(CART_KEY, cart);
+        setItem(getCartKey(), cart);
     }
 
     return cart;
@@ -78,13 +82,13 @@ export function updateCartQuantity(productId, quantity) {
     }
 
     item.quantity = newQuantity;
-    setItem(CART_KEY, cart);
+    setItem(getCartKey(), cart);
 
     return cart;
 }
 
 export function clearCart() {
-    removeItem(CART_KEY);
+    removeItem(getCartKey());
 }
 
 export function getCartTotal() {
@@ -127,9 +131,9 @@ export async function syncCartWithServer() {
     result.changed = JSON.stringify(synced) !== JSON.stringify(cart);
     if (result.changed) {
         if (synced.length === 0) {
-            removeItem(CART_KEY);
+            removeItem(getCartKey());
         } else {
-            setItem(CART_KEY, synced);
+            setItem(getCartKey(), synced);
         }
     }
     return result;

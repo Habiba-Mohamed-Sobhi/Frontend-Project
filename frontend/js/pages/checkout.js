@@ -6,7 +6,7 @@ import { showToast } from "../components/toast.js";
 import { getCart, getCartTotal, syncCartWithServer } from "../api/cart.api.js";
 import { createOrder } from "../api/orders.api.js";
 import { isLoggedIn, getCurrentUser } from "../api/auth.api.js";
-
+import { apiRequest } from "../api/config.js";
 
 renderNavbar(document.getElementById("navbar"), "../");
 renderFooter(document.getElementById("footer"), "../");
@@ -173,6 +173,12 @@ form.addEventListener("submit", async (e) => {
   btn.disabled = true;
 
   try {
+    for (const item of cart) {
+      await apiRequest(`/products/${item._id ?? item.id}/purchase`, {
+        method: "POST",
+        body: { quantity: itemQty(item) },
+      });
+    }
     const order = createOrder(shippingInfo);   // also clears the cart itself
     showToast(order?.id ? `Order ${order.id} placed successfully!` : "Order placed successfully!");
     form.reset();

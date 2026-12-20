@@ -2,8 +2,8 @@ import "../core/theme.js";
 import { renderNavbar } from "../components/navbar.js";
 import { renderFooter } from "../components/footer.js";
 import { showToast } from "../components/toast.js";
-import { loginUser, getCurrentUser } from "../api/auth.api.js";
 import { isValidEmail, isEmpty } from "../core/utils.js";
+import { loginUser, loginAdmin, getCurrentUser } from "../api/auth.api.js";
 
 renderNavbar(document.getElementById("site-navbar"), "../");
 renderFooter(document.getElementById("site-footer"), "../");
@@ -52,14 +52,16 @@ function validate() {
   return valid;
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   showMessage("", "");
 
   if (!validate()) return;
 
   try {
-    const user = loginUser(emailInput.value, passwordInput.value);
+    const user =
+      (await loginAdmin(emailInput.value, passwordInput.value)) ||
+      loginUser(emailInput.value, passwordInput.value);
     showToast(`Welcome back, ${user.name.split(" ")[0]}!`, "success");
     setTimeout(() => {
       window.location.href = "../index.html";

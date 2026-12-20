@@ -1,14 +1,25 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const User = require("./models/User");
+const adminOnly = require("./middleware/auth");
 
 const Product = require("./models/Product");
 const Message = require("./models/Message");
 
+if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
+  console.error("Missing MONGO_URI or JWT_SECRET in backend/.env. Copy .env.example to .env first.");
+  process.exit(1);
+}
+
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "../frontend")));
 
 const validId = (id) => mongoose.Types.ObjectId.isValid(id);
 
@@ -19,6 +30,23 @@ function handleError(res, err) {
   console.error(err);
   res.status(500).json({ error: "Server error" });
 }
+
+app.post("/api/auth/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) return res.status(400).json({ error: "Email and password are required" });
+
+    const user = await User.findOne({ email: String(email).toLowerCase().trim() });
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      return res.status(401).json({ error: "Wrong email or password" });
+    }
+
+    const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "8h" });
+    res.json({ token, user: { name: user.name, email: user.email, role: user.role } });
+  } catch (err) {
+    handleError(res, err);
+  }
+});
 
 // ---------- Products ----------
 app.get("/api/products", async (req, res) => {
@@ -55,7 +83,7 @@ app.get("/api/products/:id", async (req, res) => {
   }
 });
 
-app.post("/api/products", async (req, res) => {
+app.post("/api/products", adminOnly, async (req, res) => {
   try {
     const product = await Product.create(req.body);
     res.status(201).json(product);
@@ -64,7 +92,7 @@ app.post("/api/products", async (req, res) => {
   }
 });
 
-app.put("/api/products/:id", async (req, res) => {
+app.put("/api/products/:id", adminOnly, async (req, res) => {
   try {
     if (!validId(req.params.id)) return res.status(400).json({ error: "Invalid product id" });
     const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
@@ -78,7 +106,7 @@ app.put("/api/products/:id", async (req, res) => {
   }
 });
 
-app.delete("/api/products/:id", async (req, res) => {
+app.delete("/api/products/:id", adminOnly, async (req, res) => {
   try {
     if (!validId(req.params.id)) return res.status(400).json({ error: "Invalid product id" });
     const product = await Product.findByIdAndDelete(req.params.id);
@@ -89,8 +117,27 @@ app.delete("/api/products/:id", async (req, res) => {
   }
 });
 
+app.post("/api/products/:id/purchase", async (req, res) => {
+  try {
+    if (!validId(req.params.id)) return res.status(400).json({ error: "Invalid product id" });
+    const qty = Number(req.body.quantity);
+    if (!Number.isInteger(qty) || qty < 1) {
+      return res.status(400).json({ error: "Quantity must be a positive whole number" });
+    }
+    const product = await Product.findOneAndUpdate(
+      { _id: req.params.id, stock: { $gte: qty } },
+      { $inc: { stock: -qty } },
+      { new: true }
+    );
+    if (!product) return res.status(400).json({ error: "Not enough stock or product not found" });
+    res.json(product);
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
 // ---------- Messages ----------
-app.get("/api/messages", async (req, res) => {
+app.get("/api/messages", adminOnly, async (req, res) => {
   try {
     res.json(await Message.find().sort({ createdAt: -1 }));
   } catch (err) {

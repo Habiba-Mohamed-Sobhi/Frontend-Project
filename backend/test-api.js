@@ -1,12 +1,19 @@
 // API tests. Start the server (npm run dev), then in a second terminal: npm run test:api
+require("dotenv").config({ path: require("path").join(__dirname, ".env") });
+
 const BASE = process.env.API_URL || "http://localhost:5000/api";
 let passed = 0;
 let failed = 0;
+let token = "";
 
-async function call(method, path, body) {
+async function call(method, path, body, auth = true) {
+  const headers = {};
+  if (body) headers["Content-Type"] = "application/json";
+  if (auth && token) headers.Authorization = `Bearer ${token}`;
+
   const res = await fetch(BASE + path, {
     method,
-    headers: body ? { "Content-Type": "application/json" } : {},
+    headers,
     body: body ? JSON.stringify(body) : undefined,
   });
   return { status: res.status, data: await res.json().catch(() => null) };
@@ -18,6 +25,23 @@ function check(name, ok) {
 }
 
 async function run() {
+  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+    throw new Error("Missing ADMIN_EMAIL or ADMIN_PASSWORD in backend/.env. Copy .env.example to .env first.");
+  }
+
+  const login = await call("POST", "/auth/login", {
+    email: process.env.ADMIN_EMAIL,
+    password: process.env.ADMIN_PASSWORD,
+  });
+  check("POST /auth/login returns a token", login.status === 200 && Boolean(login.data?.token));
+  if (!login.data?.token) {
+    throw new Error("Admin login failed. Check ADMIN_EMAIL and ADMIN_PASSWORD in .env, then run npm run seed.");
+  }
+  token = login.data.token;
+
+  const noToken = await call("POST", "/products", {}, false);
+  check("POST /products without a token returns 401", noToken.status === 401);
+
   const all = await call("GET", "/products");
   check("GET /products returns 200 and at least 10 products", all.status === 200 && all.data.length >= 10);
 
@@ -78,6 +102,6 @@ async function run() {
 }
 
 run().catch((err) => {
-  console.error("Tests could not run. Is the server running?", err.message);
+  console.error("Tests could not run. Is the server running?\n" + err.message);
   process.exitCode = 1;
 });

@@ -16,7 +16,7 @@
         flex-wrap: wrap;
     }
 
-    .navbar-toggle {
+    .site-navbar .navbar-toggle {
         display: inline-flex;
     }
 
